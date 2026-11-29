@@ -1,31 +1,51 @@
-html {
-  font-size: 14px;
+/*===================================EXTERNAL===============================================*/
+ul, ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+label {
+    margin: 0;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+button, input, select, textarea {
+    font: inherit;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+img {
+    display: block;
+    max-width: 100%;
 }
 
-body {
-  margin-bottom: 60px;
+table {
+    border-collapse: collapse;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+hr, figure, blockquote {
+    margin: 0;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/*==============================================================================================*/
+h1, h2, h3, h4, h5, h6, p{
+    margin: 0;
+}
+
+a {
+    color: #ffd800;
+    text-decoration: none;
+}
+    a:hover {
+        color: #00ff21
+    }
+
+body { 
+    font-family: 'Montserrat', sans-serif;/*GOTTA PUT MY FONT HERE*/
+    background-color: #1f1f1f; /*dark*/
+    color: #ffffff; /*white*/
+
+    margin:0; /*activates when bootstrap is offline*/
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
 }
