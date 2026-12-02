@@ -1,0 +1,24 @@
+﻿@using Petifor.ViewModels;
+@model LoginViewModel;
+
+<form asp-action="Login" method="post">
+    @Html.AntiForgeryToken()
+	<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+	<label asp-for="Email">Email</label>
+    <input asp-for= "Email" />
+    <span asp-validation-for="Email"></span>
+
+    <label asp-for="Password">Password</label>
+    <input asp-for="Password" />
+    <span asp-validation-for="Password"></span>
+
+    <input type="submit" value="Login"/>
+
+    <a asp-controller="Account" asp-action="Register">Register</a>
+    
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,30 @@
+﻿@using Petifor.ViewModels;
+@model RegisterViewModel;
+
+
+<form asp-action="Register" method="post">
+
+    <label asp-for="Name">Name</label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name"></span>
+
+    <label asp-for="Email">Email</label>
+    <input asp-for="Email" />
+    <span asp-validation-for="Email"></span>
+
+    <label asp-for="Password">Password</label>
+    <input asp-for="Password" />
+    <span asp-validation-for="Password"></span>
+
+    <label asp-for="ConfirmPassword">ConfirmPassword</label>
+    <input asp-for="ConfirmPassword" />
+    <span asp-validation-for="ConfirmPassword"></span>
+
+	<input type="submit" value="Register" class="btn-danger"/>
+    <a asp-controller="Account" asp-action="Login">Sign in</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

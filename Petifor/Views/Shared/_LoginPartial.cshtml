@@ -1,0 +1,15 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using Petifor.Models.Entities
+@inject SignInManager<ApplicationUser> signInManager;
+
+@if (signInManager.IsSignedIn(User))
+{
+    @*LOGGED IN:*@
+    <form asp-controller="Account" asp-action="Logout" method="post" class=""><button type="submit" class="text-primary">Logout</button></form>
+}
+else
+{
+    @*==NOT==LOGGED IN:*@
+    <a class="m-3 text-danger" asp-controller="Account" asp-action="Login">Login</a>
+    <a class="text-danger" asp-controller="Account" asp-action="Register">Register</a>
+}

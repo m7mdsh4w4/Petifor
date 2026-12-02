@@ -12,12 +12,13 @@
 <body>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Petifor</a>
-            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+            <a class="nav-link fw-bold text-danger m-3" asp-area="" asp-controller="Home" asp-action="Index">Petifor</a>
+            <a class="nav-link m-3" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <partial name="_LoginPartial"/>
         </nav>
     </header>
-    <div class="container">
+    <div class="">
         <main role="main" class="">
             @RenderBody()
         </main>
