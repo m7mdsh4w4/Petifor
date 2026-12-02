@@ -17,14 +17,12 @@ namespace Petifor.Services
 
             try
             {
-                logger.LogInformation("Ensuring the database is created.");
                 await context.Database.MigrateAsync();
 
-                logger.LogInformation("Seeding roles.");
                 await AddRoleAsync(roleManager, "Admin");
-                await AddRoleAsync(roleManager, "User");
+                await AddRoleAsync(roleManager, "Vet");
+                await AddRoleAsync(roleManager, "Customer");
 
-                logger.LogInformation("Seeding admin user.");
                 var adminEmail = "g231210576@sakarya.edu.tr";
                 if (await userManager.FindByEmailAsync(adminEmail) == null)
                 {
@@ -32,22 +30,19 @@ namespace Petifor.Services
                     {
                         Name = "Mohammed",
                         UserName = adminEmail,
-                        NormalizedUserName = adminEmail.ToUpper(),
                         Email = adminEmail,
-                        NormalizedEmail = adminEmail.ToUpper(),
-                        EmailConfirmed = true,
-                        SecurityStamp = Guid.NewGuid().ToString()
+                        EmailConfirmed = true
                     };
 
                     var result = await userManager.CreateAsync(adminUser, "sau");
                     if (result.Succeeded)
                     {
-                        logger.LogInformation("Assigning Admin role to the admin user.");
                         await userManager.AddToRoleAsync(adminUser, "Admin");
                     }
                     else
                     {
-                        logger.LogError("Failed to create admin user: {Errors}", string.Join(", ", result.Errors.Select(e => e.Description)));
+                        logger.LogError("Failed to create admin user: {Errors}",
+                            string.Join(", ", result.Errors.Select(e => e.Description)));
                     }
                 }
             }
@@ -56,7 +51,7 @@ namespace Petifor.Services
                 logger.LogError(ex, "An error occurred while seeding the database.");
             }
         }
-            
+
         private static async Task AddRoleAsync(RoleManager<IdentityRole> roleManager, string roleName)
         {
             if (!await roleManager.RoleExistsAsync(roleName))

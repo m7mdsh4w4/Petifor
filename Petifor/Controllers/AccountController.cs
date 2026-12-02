@@ -11,16 +11,13 @@ namespace Petifor.Controllers
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly RoleManager<IdentityRole> _roleManager;
 
         public AccountController(
-        SignInManager<ApplicationUser> signInManager,
-        UserManager<ApplicationUser> userManager,
-        RoleManager<IdentityRole> roleManager)
+            SignInManager<ApplicationUser> signInManager,
+            UserManager<ApplicationUser> userManager)
         {
             _signInManager = signInManager;
             _userManager = userManager;
-            _roleManager = roleManager;
         }
 
         [HttpGet]
@@ -41,7 +38,7 @@ namespace Petifor.Controllers
             var result = await _signInManager.PasswordSignInAsync(
                 model.Email,
                 model.Password,
-                isPersistent: false,
+                isPersistent:false,
                 lockoutOnFailure: false);
 
             if (result.Succeeded)
@@ -52,7 +49,6 @@ namespace Petifor.Controllers
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
             return View(model);
         }
-
 
         [HttpGet]
         public IActionResult Register()
@@ -80,7 +76,7 @@ namespace Petifor.Controllers
 
             if (result.Succeeded)
             {
-                await _userManager.AddToRoleAsync(customer, "User");
+                await _userManager.AddToRoleAsync(customer, "Customer");
                 await _signInManager.SignInAsync(customer, isPersistent: false);
                 return RedirectToAction("Index", "Home");
             }
@@ -93,9 +89,13 @@ namespace Petifor.Controllers
             return View(model);
         }
 
-        public IActionResult Logout()
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
         {
-            return View();
+            await _signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
         }
     }
 }

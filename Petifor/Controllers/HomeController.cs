@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Petifor.Models;
 using System.Diagnostics;
@@ -11,7 +12,24 @@ namespace Petifor.Controllers
             return View();
         }
 
+        [Authorize]
         public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        [Authorize(Roles ="Admin")]
+        public IActionResult Admin()
+        {
+            return View();
+        }
+        [Authorize(Roles ="Customer")]
+        public IActionResult Customer()
+        {
+            return View();
+        }
+        [Authorize(Roles ="Vet")]
+        public IActionResult Vet()
         {
             return View();
         }

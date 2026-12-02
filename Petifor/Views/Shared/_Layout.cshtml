@@ -15,6 +15,18 @@
             <a class="nav-link fw-bold text-danger m-3" asp-area="" asp-controller="Home" asp-action="Index">Petifor</a>
             <a class="nav-link m-3" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            @if (User.IsInRole("Admin"))
+                {
+                    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Admin">Admin</a>
+                }
+            @if (User.IsInRole("Vet"))
+                {
+                    
+                }
+            @if (User.IsInRole("Customer"))
+                {
+                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Customer">Customer</a>
+                }
             <partial name="_LoginPartial"/>
         </nav>
     </header>
