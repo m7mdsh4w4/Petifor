@@ -42,8 +42,23 @@ namespace Petifor.Controllers
                 lockoutOnFailure: false);
 
             if (result.Succeeded)
-            {
-                return RedirectToAction("Index", "Home");
+            {   
+                //role based redirection
+                var user = await _userManager.FindByEmailAsync(model.Email);
+
+                if (user != null)
+                {
+                    if (await _userManager.IsInRoleAsync(user, "Admin"))
+                    {
+                        return RedirectToAction("Admin", "Home");
+                    }
+                    else if (await _userManager.IsInRoleAsync(user, "Vet"))
+                    {
+                        return RedirectToAction("Vet", "Home");
+                    }
+                }
+
+                return RedirectToAction("Customer", "Home");
             }
 
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
@@ -78,7 +93,7 @@ namespace Petifor.Controllers
             {
                 await _userManager.AddToRoleAsync(customer, "Customer");
                 await _signInManager.SignInAsync(customer, isPersistent: false);
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Customer", "Home");
             }
 
             foreach (var error in result.Errors)
@@ -97,5 +112,12 @@ namespace Petifor.Controllers
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
         }
+
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return View();
+        }
+
     }
 }

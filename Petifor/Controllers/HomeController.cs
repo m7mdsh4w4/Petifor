@@ -13,7 +13,7 @@ namespace Petifor.Controllers
         }
 
         [Authorize]
-        public IActionResult Privacy()
+        public IActionResult Book()
         {
             return View();
         }
