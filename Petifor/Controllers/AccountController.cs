@@ -50,15 +50,15 @@ namespace Petifor.Controllers
                 {
                     if (await _userManager.IsInRoleAsync(user, "Admin"))
                     {
-                        return RedirectToAction("Admin", "Home");
+                        return RedirectToAction("Index", "Admin");
                     }
                     else if (await _userManager.IsInRoleAsync(user, "Vet"))
                     {
-                        return RedirectToAction("Vet", "Home");
+                        return RedirectToAction("Index", "Vets");
                     }
                 }
 
-                return RedirectToAction("Customer", "Home");
+                return RedirectToAction("Index", "Customers");
             }
 
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
@@ -93,7 +93,7 @@ namespace Petifor.Controllers
             {
                 await _userManager.AddToRoleAsync(customer, "Customer");
                 await _signInManager.SignInAsync(customer, isPersistent: false);
-                return RedirectToAction("Customer", "Home");
+                return RedirectToAction("Index", "Customers");
             }
 
             foreach (var error in result.Errors)

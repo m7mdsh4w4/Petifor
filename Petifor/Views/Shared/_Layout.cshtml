@@ -14,11 +14,11 @@
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
             @if (User.IsInRole("Admin"))
                 {
-                    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Admin">Admin</a>
+                <a class="nav-link" asp-area="" asp-controller="Admin" asp-action="Index">Admin</a>
                 }
                 else if (User.IsInRole("Vet"))
                 {
-                    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Vet">Vet</a>
+                <a class="nav-link" asp-area="" asp-controller="Vets" asp-action="Index">Vet</a>
                 }
                 else
                 {
@@ -28,7 +28,7 @@
                 }
             @if (User.IsInRole("Customer"))
                 {
-                    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Customer">Customer</a>
+                <a class="nav-link" asp-area="" asp-controller="Customers" asp-action="Index">Customer</a>
                 }
             <partial name="_LoginPartial"/>
         </nav>

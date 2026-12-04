@@ -1,0 +1,235 @@
+﻿:root {
+    /* 1. Surfaces (Unified cool slate undertone) */
+    --bg-body: #0f1117; /* Main page background */
+    --bg-body: #1a1c1f; /* Main page background */
+    --bg-sidebar: #22252c; /* Slightly elevated sidebar & topbar */
+    --bg-sidebar: #13161f; /* Slightly elevated sidebar & topbar */
+    --bg-card: #181c27; /* Card / Table container */
+    --bg-row: #1e2330; /* Table rows & inputs (replaces heavy blue) */
+    --bg-row-hover: #252b3b; /* Hover state for rows */
+    /* 2. Borders (Subtle slate instead of harsh #3d3d3d) */
+    --border-subtle: #282e3e;
+    /* 3. Text Hierarchy */
+    --text-primary: #f1f5f9; /* Crisp off-white for headings & active items */
+    --text-secondary: #94a3b8; /* Muted slate for inactive nav links & labels */
+    --text-muted: #64748b; /* Placeholders & subtle dividers */
+    /* 4. Brand Blue (Reserve strictly for buttons, links & active badges) */
+    --brand-primary: #2563eb; /* Cleaner, more modern vibrant blue than #004b96 */
+    --brand-hover: #3b82f6; /* Lighter hover state */
+    --brand-subtle: rgba(37, 99, 235, 0.15); /* Soft blue tint for active sidebar tab */
+}
+
+body {
+    --bs-body-font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--bg-body);
+    color: #ffffff;
+    display: flex;
+    min-height: 100vh;
+    align-items: flex-start;
+}
+
+a{
+    text-decoration:none;
+    color:#ffffff;
+}
+
+ul, ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+label {
+    margin: 0;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+figure, blockquote {
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+}
+
+/*custom*/
+.c-button {
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    padding: 0.6rem 1rem;
+
+    transition: all 0.3s ease;
+}
+    .c-button:hover {
+        background-color: var(--brand-hover);
+        box-shadow: 0px 0px 13px rgba(0,0,0,0.6);
+    }
+/*==========custom===========*/
+
+.admin_sidebar {
+    overflow-y: auto; /*WALLAHI IDK WHY THIS BUT JUST IN CASE*/
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background-color: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    padding: 1rem;
+    box-shadow: 0px 0px 13px black;
+}
+    .admin_sidebar hr {
+        color: var(--border-subtle);
+        opacity:100%;
+    }
+.admin_logo {
+    font-size:2rem;
+    font-weight:700;
+    display:flex;
+    justify-content:center;
+    text-shadow:0px 0px 8px gray;
+    margin:0.5rem 0px;
+}
+.admin_nav {
+    margin: 0;
+    padding: 0;
+    margin-top: 2rem;
+    font-weight: 900;
+    font-size: 1.3rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding-left: 0.5rem;
+    gap: 1.5rem;
+}
+    .admin_nav .item a {
+        transition: all 0.3s ease;
+    }
+        .admin_nav .item a:hover {
+            color: var(--text-secondary);
+            padding-left:10px;
+        }
+
+.admin_logout {
+    margin-top:auto;
+}
+.admin_logout_button {
+    border: none;
+    font-size: 1.3rem;
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    padding: 0.5rem;
+    width: 100%;
+    box-shadow: 0px 0px 13px rgba(0,0,0,0.6);
+    transition: all 0.3s ease;
+}
+    .admin_logout_button:hover {
+        background-color: var(--brand-hover);
+    }
+
+.admin_main_content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+    .admin_main_content header {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        background-color: var(--bg-sidebar);
+        box-shadow: 0px 0px 13px rgba(0,0,0,0.6);
+        padding:1.5rem;
+    } 
+
+.admin_main {
+    padding: 2rem;
+    flex-grow: 1;
+}
+
+.c-table {
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    min-height: auto;
+    box-shadow: 0px 0px 8px rgba(0,0,0,0.6);
+}
+    .c-table .header {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:2rem;
+    }
+    .c-table hr {
+        width: 95%;
+        margin: 0 auto;
+        opacity: 100%;
+        color: var(--border-subtle);
+    }
+    .c-table .header .title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+    .c-table .header button {
+        border: none;
+        border-radius: 5px;
+        font-size: 1.3rem;
+        background-color: var(--brand-primary);
+        color: #ffffff;
+        padding: 0.5rem 2rem;
+        box-shadow: 0px 0px 13px rgba(0,0,0,0.6);
+        transition: all 0.3s ease;
+    }
+    .c-table .body {
+        padding: 2rem;
+        height:100%;
+    }
+
+.divider {
+    width: 1px;
+    height: 20px;
+    background-color: var(--border-subtle);
+    display: inline-block;
+}
+.se-card {
+    margin: 0.5rem 0px;
+    padding: 0.5rem;
+    height: 4rem;
+    background-color: var(--bg-row);
+    color: var(--text-primary);
+    border-radius: 5px;
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+}
+    .se-card .item {
+        min-width: 0;
+        padding: 0px 0.5rem;
+        font-weight: 900;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+.table-titles {
+    font-size:1.5rem;
+    background-color: var(--bg-card);
+}
+
