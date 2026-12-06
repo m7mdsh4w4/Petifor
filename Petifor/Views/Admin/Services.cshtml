@@ -1,8 +1,9 @@
-﻿<section>
+﻿@model IEnumerable<Petifor.Models.Entities.Service>
+<section class="container">
 	<div class="c-table">
 		<div class="header">
 			<div class="title">Services Table</div>
-			<button>Add a Service +</button>
+			<a asp-controller="Services" asp-action="Create" class="add-button">Add a Service +</a>
 		</div>
 		<hr />
 		<div class="body">
@@ -23,34 +24,21 @@
 					Duration
 				</div>
 			</div>
-			<div class="se-card">
-				<div class="item">
-					Muayene
+			@foreach (var service in Model)
+			{
+				<div class="se-card">
+					<div class="item">@service.Name</div>
+					<div class="item">@service.Duration hour</div>
+					<div class="item">@service.Price tl</div>
+					<div class="item  f-end">
+						<a asp-controller="Services" asp-action="Edit" asp-route-id="@service.ServiceId" class="c-button">Edit</a>
+					</div>
+					<div class="item  f-end">
+						<a asp-controller="Services" asp-action="Delete" asp-route-id="@service.ServiceId" class="c-button">Delete</a>
+					</div>
 				</div>
-				<div class="item">
-					1 hour
-				</div>
-				<div class="item">
-					200 tl
-				</div>
-				<div class="item">
-					<a href="#">
-						<button class="c-button">Edit</button>
-					</a>
-				</div>
-				<div class="item">
-					<a href="#">
-						<button class="c-button bg-danger">Delete</button>
-					</a>
-				</div>
-
-			</div>
-			<div class="se-card">
-				awdwafwa
-			</div>
-			<div class="se-card">
-				awdwafwa
-			</div>
+			}
+			
 		</div>
 	</div>
 </section>

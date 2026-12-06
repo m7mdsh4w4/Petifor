@@ -1,0 +1,52 @@
+﻿@model Petifor.Models.Entities.Vet
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Vet Details</div>
+            <div>
+                <a asp-controller="Vets" asp-action="Edit" asp-route-id="@Model.Id" class="c-button">Edit</a>
+                <a asp-controller="Admin" asp-action="Vets" class="c-button bg-danger">Back</a>
+            </div>
+        </div>
+        <hr />
+        <div class="body">
+            <div class="c-form-row">
+                <span class="c-form-label">Name</span>
+                <span>@Model.Name</span>
+            </div>
+
+            <div class="c-form-row">
+                <span class="c-form-label">Email</span>
+                <span>@Model.Email</span>
+            </div>
+
+            <div class="c-form-row">
+                <span class="c-form-label">Specialities</span>
+                <span>@Model.Specialities</span>
+            </div>
+
+            <div class="c-form-row">
+                <span class="c-form-label">Working Hours</span>
+                <span>@Model.StartingHour.ToString("HH:mm") – @Model.FinishingHour.ToString("HH:mm")</span>
+            </div>
+
+            <div class="c-form-row">
+                <span class="c-form-label">Assigned Services</span>
+                <div class="c-checkbox-group">
+                    @if (Model.Services.Any())
+                    {
+                        foreach (var service in Model.Services)
+                        {
+                            <span class="dash-badge purple">@service.Name</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="dash-muted">No services assigned</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

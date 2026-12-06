@@ -1,0 +1,42 @@
+﻿@model Petifor.Models.Entities.Customer
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Customer Details</div>
+            <div>
+                <a asp-controller="Customers" asp-action="Edit" asp-route-id="@Model.Id" class="c-button">Edit</a>
+                <a asp-controller="Admin" asp-action="Customers" class="c-button bg-danger">Back</a>
+            </div>
+        </div>
+        <hr />
+        <div class="body">
+            <div class="c-form-row">
+                <span class="c-form-label">Name</span>
+                <span>@Model.Name</span>
+            </div>
+
+            <div class="c-form-row">
+                <span class="c-form-label">Email</span>
+                <span>@Model.Email</span>
+            </div>
+
+            <div class="c-form-row">
+                <span class="c-form-label">Pets</span>
+                <div class="c-checkbox-group">
+                    @if (Model.Pets.Any())
+                    {
+                        foreach (var pet in Model.Pets)
+                        {
+                            <span class="dash-badge purple">@pet.Name (@pet.Type)</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="dash-muted">No pets</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

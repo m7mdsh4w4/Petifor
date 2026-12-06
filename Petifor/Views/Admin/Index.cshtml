@@ -1,1 +1,90 @@
-﻿
+﻿<section class="container">
+    <!-- Welcome Banner -->
+    <div class="dash-banner">
+        <div>
+            <h2 class="dash-banner-title">Welcome back, Admin</h2>
+            <p class="dash-banner-sub">Here is what’s happening across Petifor clinic operations today.</p>
+        </div>
+        <div class="dash-banner-actions">
+            <a asp-controller="Services" asp-action="Create" class="c-button">+ New Service</a>
+            <a asp-controller="Admin" asp-action="Appointments" class="c-button">View Schedule</a>
+        </div>
+    </div>
+
+    <!-- 4 KPI Stat Cards -->
+    <div class="dash-stats-grid">
+        <div class="dash-stat-card">
+            <div class="dash-stat-top">
+                <span class="dash-stat-label">Total Customers</span>
+                <span class="dash-badge purple">Active</span>
+            </div>
+            <div class="dash-stat-value">148</div>
+            <div class="dash-stat-foot"><span class="up">+12%</span> from last month</div>
+        </div>
+
+        <div class="dash-stat-card">
+            <div class="dash-stat-top">
+                <span class="dash-stat-label">Registered Pets</span>
+                <span class="dash-badge cyan">Records</span>
+            </div>
+            <div class="dash-stat-value">234</div>
+            <div class="dash-stat-foot"><span class="up">+18</span> added this week</div>
+        </div>
+
+        <div class="dash-stat-card">
+            <div class="dash-stat-top">
+                <span class="dash-stat-label">Active Vets</span>
+                <span class="dash-badge green">On Duty</span>
+            </div>
+            <div class="dash-stat-value">6</div>
+            <div class="dash-stat-foot">09:00 – 18:00 shift</div>
+        </div>
+
+        <div class="dash-stat-card">
+            <div class="dash-stat-top">
+                <span class="dash-stat-label">Today's Appointments</span>
+                <span class="dash-badge orange">Today</span>
+            </div>
+            <div class="dash-stat-value">19</div>
+            <div class="dash-stat-foot">4 pending check-ins</div>
+        </div>
+    </div>
+
+    <!-- Quick Overview Table -->
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Today's Appointments</div>
+            <a asp-controller="Admin" asp-action="Appointments" class="c-button">See All</a>
+        </div>
+        <hr />
+        <div class="body">
+            <div class="se-card dash-row table-titles">
+                <div class="item">Pet &amp; Owner</div>
+                <div class="item">Service</div>
+                <div class="item">Time</div>
+                <div class="item">Status</div>
+            </div>
+
+            <div class="se-card dash-row">
+                <div class="item"><strong>Doggy</strong> <span class="dash-muted">&nbsp;• JOJO</span></div>
+                <div class="item">Muayene</div>
+                <div class="item">10:30</div>
+                <div class="item"><span class="dash-badge green">Confirmed</span></div>
+            </div>
+
+            <div class="se-card dash-row">
+                <div class="item"><strong>Mırmır</strong> <span class="dash-muted">&nbsp;• Ayşe K.</span></div>
+                <div class="item">Aşı Uygulaması</div>
+                <div class="item">13:00</div>
+                <div class="item"><span class="dash-badge orange">Pending</span></div>
+            </div>
+
+            <div class="se-card dash-row">
+                <div class="item"><strong>Max</strong> <span class="dash-muted">&nbsp;• Mert Y.</span></div>
+                <div class="item">Diş Bakımı</div>
+                <div class="item">15:15</div>
+                <div class="item"><span class="dash-badge purple">Completed</span></div>
+            </div>
+        </div>
+    </div>
+</section>

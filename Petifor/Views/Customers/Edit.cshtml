@@ -1,0 +1,36 @@
+﻿@model Petifor.Models.Entities.Customer
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Edit Customer</div>
+        </div>
+        <hr />
+        <div class="body">
+            <form asp-controller="Customers" asp-action="Edit" method="post">
+                <div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="c-form-row">
+                    <label asp-for="Name" class="c-form-label">Name</label>
+                    <input asp-for="Name" class="c-input" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="Email" class="c-form-label">Email</label>
+                    <input asp-for="Email" type="email" class="c-input" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label for="NewPassword" class="c-form-label">Password</label>
+                    <input id="NewPassword" name="NewPassword" type="password" class="c-input" placeholder="Leave empty to keep current password" />
+                </div>
+
+                <div class="c-form-actions">
+                    <a asp-controller="Admin" asp-action="Customers" class="c-button">Cancel</a>
+                    <button type="submit" class="c-button">Apply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

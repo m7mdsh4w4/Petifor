@@ -1,0 +1,91 @@
+﻿:root {
+    /* ==========================================================================
+       THEME VARIABLES (Change these anytime to re-skin the entire Admin panel)
+       ========================================================================== */
+    /* 1. Surfaces (Vuexy Indigo-Slate Dark Theme) */
+    --bg-body: #25293c; /* Main page background */
+    --bg-sidebar: #2f3349; /* Sidebar & floating topbar surface */
+    --bg-card: #2f3349; /* Card & Table container surface */
+    --bg-row: transparent; /* Table row background */
+    --bg-row-hover: rgba(207, 211, 236, 0.04); /* Subtle row hover tint */
+    --bg-table-head: rgba(207, 211, 236, 0.03);
+    /* 2. Borders & Shadows */
+    --border-subtle: #434968; /* Hairline dividers & card borders */
+    --shadow-card: 0 4px 18px rgba(15, 20, 34, 0.35);
+    /* 3. Text Hierarchy */
+    --text-primary: #cfd3ec; /* Crisp soft-white for headings & primary data */
+    --text-secondary: #a1a6c3; /* Muted slate for nav links & secondary text */
+    --text-muted: #7983bb; /* Uppercase table column headers */
+    /* 4. Brand & Action Accents (Swap #7367f0 for #2563eb anytime for pure blue) */
+    --brand-primary: #7367f0; /* Primary buttons & active highlights */
+    --brand-hover: #685dd8; /* Primary button hover */
+    --brand-subtle: rgba(115, 103, 240, 0.16); /* Soft tint for secondary buttons */
+    /* 5. Danger / Delete Accents */
+    --danger-primary: #ea5455;
+    --danger-subtle: rgba(234, 84, 85, 0.16);
+    --danger-hover: rgba(234, 84, 85, 0.28);
+}
+
+
+body {
+    --bs-body-font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+    align-items: flex-start;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+ul, ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+label, figure, blockquote, h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+
+.account_main_content {
+    background-color: darkred;
+
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+    .account_main_content header h5 {
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+
+    .account_main_content header span {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+    }
+
+.account_main {
+    padding: 1.75rem 2rem;
+    flex-grow: 1;
+}

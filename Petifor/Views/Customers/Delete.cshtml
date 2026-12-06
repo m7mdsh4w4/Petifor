@@ -1,0 +1,35 @@
+﻿@model Petifor.Models.Entities.Customer
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Delete Customer</div>
+            <a asp-controller="Admin" asp-action="Customers" class="c-button">Cancel</a>
+        </div>
+        <hr />
+        <div class="body">
+            <div asp-validation-summary="ModelOnly" class="text-danger px-4 pt-3"></div>
+
+            <div class="c-form-row">
+                <span class="c-form-label">Confirmation</span>
+                <span>Are you sure you want to permanently delete <strong>@Model.Name</strong> (@Model.Email)?</span>
+            </div>
+
+            @if (Model.Pets.Any())
+            {
+                <div class="c-form-row">
+                    <span class="c-form-label">Warning</span>
+                    <span>This also deletes their @Model.Pets.Count pet(s) and those pets' vaccine records.</span>
+                </div>
+            }
+
+            <form asp-controller="Customers" asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="c-form-actions">
+                    <a asp-controller="Admin" asp-action="Customers" class="c-button">Cancel</a>
+                    <button type="submit" class="c-button bg-danger">Confirm Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

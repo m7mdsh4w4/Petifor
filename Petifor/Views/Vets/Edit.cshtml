@@ -1,0 +1,72 @@
+﻿@model Petifor.Models.Entities.Vet
+@{
+    var allServices = ViewBag.AllServices as List<Petifor.Models.Entities.Service> ?? new List<Petifor.Models.Entities.Service>();
+}
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Edit Vet</div>
+            <a asp-controller="Admin" asp-action="Vets" class="c-button" style="visibility:hidden;">Cancel</a>
+        </div>
+        <hr />
+        <div class="body">
+            <form asp-controller="Vets" asp-action="Edit" method="post">
+                <div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="c-form-row">
+                    <label asp-for="Name" class="c-form-label">Name</label>
+                    <input asp-for="Name" class="c-input" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="Email" class="c-form-label">Email</label>
+                    <input asp-for="Email" type="email" class="c-input" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label for="NewPassword" class="c-form-label">Password</label>
+                    <input id="NewPassword" name="NewPassword" type="password" class="c-input" placeholder="Leave empty to keep current password" />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="Specialities" class="c-form-label">Specialities</label>
+                    <input asp-for="Specialities" class="c-input" placeholder="e.g. Surgery, General Practice" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="StartingHour" class="c-form-label">Starting Hour</label>
+                    <input asp-for="StartingHour" type="time" class="c-input" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="FinishingHour" class="c-form-label">Finishing Hour</label>
+                    <input asp-for="FinishingHour" type="time" class="c-input" required />
+                </div>
+
+                @if (allServices.Any())
+                {
+                    <div class="c-form-row">
+                        <label class="c-form-label">Assigned Services</label>
+                        <div class="c-checkbox-group">
+                            @foreach (var service in allServices)
+                            {
+                                var isChecked = Model.Services.Any(s => s.ServiceId == service.ServiceId);
+                                <label class="c-checkbox-item">
+                                    <input type="checkbox" name="selectedServiceIds" value="@service.ServiceId" @(isChecked ? "checked" : "") />
+                                    <span>@service.Name</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="c-form-actions">
+                    <a asp-controller="Admin" asp-action="Vets" class="c-button">Cancel</a>
+                    <button type="submit" class="c-button">Apply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

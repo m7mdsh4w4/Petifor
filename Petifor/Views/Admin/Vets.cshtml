@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Petifor.Models.Entities.Vet>
+<section class="container">
+	<div class="c-table">
+		<div class="header">
+			<div class="title">Vets Table</div>
+			<a asp-controller="Vets" asp-action="Create" class="add-button">Add a Vet +</a>
+		</div>
+		<hr />
+		<div class="body">
+			<div class="se-card table-titles">
+				<div class="item">
+					Vet Name
+				</div>
+				<div class="item" style="visibility:hidden">
+					Duration
+				</div>
+				<div class="item" style="visibility:hidden">
+					Price
+				</div>
+				<div class="item" style="visibility:hidden">
+					Duration
+				</div>
+				<div class="item" style="visibility:hidden">
+					Duration
+				</div>
+			</div>
+			@foreach (var vet in Model)
+			{
+				<div class="se-card ve-card">
+					<div class="item">@vet.Name</div>
+					<div class="item" style="visibility:hidden">1 hour</div>
+					<div class="item f-end">
+						<a asp-controller="Vets" asp-action="Details" asp-route-id="@vet.Id" class="c-button">Detail</a>
+					</div>
+					<div class="item f-end">
+						<a asp-controller="Vets" asp-action="Edit" asp-route-id="@vet.Id" class="c-button">Edit</a>
+					</div>
+					<div class="item f-end">
+						<a asp-controller="Vets" asp-action="Delete" asp-route-id="@vet.Id" class="c-button">Delete</a>
+					</div>
+				</div>
+			}
+
+		</div>
+	</div>
+</section>

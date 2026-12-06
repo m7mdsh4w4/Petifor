@@ -1,5 +1,51 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@model Petifor.Models.Entities.Service
+
+<section class="container">
+	<div class="c-table">
+		<div class="header">
+			<div class="title">Edit a Service</div>
+			<a asp-controller="Admin" asp-action="Services" class="add-button">Go back &lt; </a>
+		</div>
+		<hr />
+		<div class="body">
+			<div class="se-card table-titles">
+				<div class="item">
+					Service Name
+				</div>
+				<div class="item">
+					Duration
+				</div>
+				<div class="item">
+					Price
+				</div>
+				<div class="item" style="visibility:hidden">
+					Duration
+				</div>
+				<div class="item" style="visibility:hidden">
+					Duration
+				</div>
+			</div>
+			<form asp-controller="Services" asp-action="Edit" method="post">
+				<div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
+				<input type="hidden" asp-for="ServiceId" />
+				<div class="se-card">
+					<div class="item">
+						<input asp-for="Name" placeholder="General Checkup" required />
+					</div>
+					<div class="item">
+						<input asp-for="Duration" type="number" step="any" min="0" placeholder="1 (hours)" required />
+					</div>
+					<div class="item">
+						<input asp-for="Price" type="number" min="0" placeholder="300" required />
+					</div>
+					<div class="item">
+						<button type="button" class="c-button" style="visibility:hidden;">Edit</button>
+					</div>
+					<div class="item  f-end">
+						<button type="submit" class="c-button">Apply</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</section>

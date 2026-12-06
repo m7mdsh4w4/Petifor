@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Petifor.Models.Entities.Pet>
+@{
+    var owner = ViewBag.Owner as Petifor.Models.Entities.Customer;
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">@(isAdmin ? $"Pets of {owner?.Name}" : "My Pets")</div>
+            <div>
+                @if (isAdmin)
+                {
+                    <a asp-controller="Admin" asp-action="Customers" class="c-button bg-danger">Back</a>
+                }
+                <a asp-action="Create" asp-route-customerId="@(isAdmin ? owner?.Id : null)" class="add-button">Add a Pet +</a>
+            </div>
+        </div>
+        <hr />
+        <div class="body">
+            <div class="se-card cu-card table-titles">
+                <div class="item">Name</div>
+                <div class="item">Type</div>
+                <div class="item">Breed</div>
+                <div class="item" style="visibility:hidden">Details</div>
+                <div class="item" style="visibility:hidden">Edit</div>
+                <div class="item" style="visibility:hidden">Delete</div>
+            </div>
+
+            @foreach (var pet in Model)
+            {
+                <div class="se-card cu-card">
+                    <div class="item">@pet.Name</div>
+                    <div class="item">@pet.Type</div>
+                    <div class="item">@pet.Breed</div>
+                    <div class="item">
+                        <a asp-action="Details" asp-route-id="@pet.PetId" class="c-button">Details</a>
+                    </div>
+                    <div class="item">
+                        <a asp-action="Edit" asp-route-id="@pet.PetId" class="c-button">Edit</a>
+                    </div>
+                    <div class="item">
+                        <a asp-action="Delete" asp-route-id="@pet.PetId" class="c-button">Delete</a>
+                    </div>
+                </div>
+            }
+
+            @if (!Model.Any())
+            {
+                <div class="dash-muted px-4 py-3">No pets yet.</div>
+            }
+        </div>
+    </div>
+</section>

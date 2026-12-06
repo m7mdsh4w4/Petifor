@@ -1,0 +1,46 @@
+﻿@model Petifor.ViewModels.PetViewModel
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Add a Pet</div>
+        </div>
+        <hr />
+        <div class="body">
+            <form asp-controller="Pets" asp-action="Create" method="post">
+                <div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
+                <input type="hidden" asp-for="CustomerId" />
+
+                <div class="c-form-row">
+                    <label asp-for="Name" class="c-form-label">Name</label>
+                    <input asp-for="Name" class="c-input" maxlength="50" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="Type" class="c-form-label">Type</label>
+                    <input asp-for="Type" class="c-input" placeholder="e.g. Dog, Cat" maxlength="50" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="Breed" class="c-form-label">Breed</label>
+                    <input asp-for="Breed" class="c-input" maxlength="50" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="BirthDate" class="c-form-label">Birth Date</label>
+                    <input asp-for="BirthDate" type="date" class="c-input" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="Weight" class="c-form-label">Weight (kg)</label>
+                    <input asp-for="Weight" type="number" step="any" min="0.1" max="500" class="c-input" required />
+                </div>
+
+                <div class="c-form-actions">
+                    <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="c-button">Cancel</a>
+                    <button type="submit" class="c-button">Add Pet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

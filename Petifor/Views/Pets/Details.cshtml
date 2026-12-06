@@ -1,0 +1,62 @@
+﻿@model Petifor.Models.Entities.Pet
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Pet Details</div>
+            <div>
+                <a asp-action="Edit" asp-route-id="@Model.PetId" class="c-button">Edit</a>
+                <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="c-button bg-danger">Back</a>
+            </div>
+        </div>
+        <hr />
+        <div class="body">
+            <div class="c-form-row">
+                <span class="c-form-label">Owner</span>
+                <span>@Model.Customer.Name</span>
+            </div>
+            <div class="c-form-row">
+                <span class="c-form-label">Name</span>
+                <span>@Model.Name</span>
+            </div>
+            <div class="c-form-row">
+                <span class="c-form-label">Type</span>
+                <span>@Model.Type</span>
+            </div>
+            <div class="c-form-row">
+                <span class="c-form-label">Breed</span>
+                <span>@Model.Breed</span>
+            </div>
+            <div class="c-form-row">
+                <span class="c-form-label">Birth Date</span>
+                <span>@Model.BirthDate.ToString("dd/MM/yyyy")</span>
+            </div>
+            <div class="c-form-row">
+                <span class="c-form-label">Weight</span>
+                <span>@Model.Weight kg</span>
+            </div>
+
+            <hr />
+            <div class="c-form-row">
+                <span class="c-form-label">Vaccine Records</span>
+                <div>
+                    @if (Model.Vaccines.Any())
+                    {
+                        foreach (var v in Model.Vaccines.OrderByDescending(v => v.DateGiven))
+                        {
+                            <div>
+                                <strong>@v.Name</strong>:
+                                given @v.DateGiven.ToString("dd/MM/yyyy"),
+                                next dose @(v.NextDoseDate?.ToString("dd/MM/yyyy") ?? "-")
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <span class="dash-muted">No vaccine records</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
