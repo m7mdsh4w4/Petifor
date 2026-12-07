@@ -1,8 +1,147 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@section Styles {
+	<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="wow-cat">
+	<img src="~/Images/wow2.png" alt="Cat peeking through pink paper" class="wow-image">
+	<div class="wow-item">
+		<h1 class="wow-title">Petifor</h1>
+	</div>
+	<div class="wow-item">
+	</div>
+	<div class="wow-item wow-right">
+		<h1>Dostunun <span style="color:#efefef; text-shadow:0px 0px 8px #1a172c92">sesini</span> dinle</h1>
+		<a href="#" class="wow-link">Hizmetlerimiz</a>
+	</div>
+</section>
+
+<section class="second-section">
+	
+	<div class="item description">
+		<span class="eyebrow">KLİNİĞİMİZ</span>
+		<h2>Petfior Veteriner Kliniği</h2>
+		<p>Can dostlarımızın sesi oluyor, güncel tıbbi gelişmeler ışığında semptomdan teşhise her adımda yanlarında duruyoruz.</p>
+		<a href="#iletisim" class="btn-primary">Randevu Alın</a>
+	</div>
+	<div class="item references">
+		<img src="~/Images/2.png" alt="Sakarya Petfior Veteriner Kliniği">
+	</div>		
+</section>
+<section class="dark-section">
+	<div class="dark-first-section">
+		<div class="dark-card">
+			<div class="text">
+				<h2>Musteri memnuniyeti</h2>
+				<p>
+					Step one to operating a successful coffee business? Great beans! Our award-winning roasts are consistent, delicious, and delivered fresh and on-time.
+					We offer a curated selection of specialty coffee that can please any palate, from bold dark blends to complex Colombian micro-lots.
+				</p>
+			</div>
+			<div class="dark-card-img">
+				<img class="" src="~/Images/cat3.webp" alt="cat" />
+			</div>
+		</div>
+		<div class="middle-card">
+			<div class="middle-card-content">
+				<div class="middle-card-img">
+					<img class="" src="~/Images/dog3.png" alt="cat" />
+				</div>
+				<div class="text">
+					<p>interesting</p>
+					<h2>superior talent</h2>
+					<p>Awaoifwapodi ada oisdoai dsaik doaidwoaiw dalksd awd oawd asdlkaw odwa odwad</p>
+				</div>
+			</div>
+		</div>
+		<div class="dark-card">
+			<div class="dark-card-img">
+				<img class="" src="~/Images/par33.jpg" alt="cat" />
+			</div>
+			<div class="text">
+				<h2>Musteri memnuniyeti</h2>
+				<p>
+					Step one to operating a successful coffee business? Great beans! Our award-winning roasts are consistent, delicious, and delivered fresh and on-time.
+					We offer a curated selection of specialty coffee that can please any palate, from bold dark blends to complex Colombian micro-lots.
+				</p>
+			</div>
+			
+		</div>
+		<!--contact us-->
+		<!--video?-->
+	</div>
+	<div class="dark-second-section">
+		<div class="header">
+			<div class="second-header">
+				<h2>Hizmetlerimiz hakkinda</h2>
+				<div style=" width: 70%; height: 0.5px; background-color: #efefef;"></div>
+			</div>
+		</div>
+		<div class="body">
+			<div class="item">
+				<div class="icon aos-init aos-animate" data-aos-delay="200" data-aos="svg-dash">
+					<img src="//greatergoodsroasting.com/cdn/shop/files/Group.png?v=1688586005&amp;width=40" alt="" width="40" height="40" loading="lazy" class="tw-block tw-overflow-hidden tw-object-cover tw-w-full tw-h-full" srcset="
+					//greatergoodsroasting.com/cdn/shop/files/Group.png?v=1688586005&amp;width=80 2x,
+					//greatergoodsroasting.com/cdn/shop/files/Group.png?v=1688586005&amp;width=40
+					" fetchpriority="auto" style="object-position: center center;">
+				</div>
+				<div class="text">
+					<p>Responsibly sourced</p>
+					<div class="description">
+						<p>We believe good coffee happens when great people come together to build longterm relationships. </p>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="icon aos-init aos-animate" data-aos-delay="200" data-aos="svg-dash">
+					<img src="//greatergoodsroasting.com/cdn/shop/files/Frame_225.png?v=1688586064&amp;width=40" alt="" width="40" height="40" loading="lazy" class="tw-block tw-overflow-hidden tw-object-cover tw-w-full tw-h-full" srcset="
+					//greatergoodsroasting.com/cdn/shop/files/Frame_225.png?v=1688586064&amp;width=80 2x,
+					//greatergoodsroasting.com/cdn/shop/files/Frame_225.png?v=1688586064&amp;width=40
+					" fetchpriority="auto" style="
+					object-position: center center;
+					">
+				</div>
+				<div class="text">
+					<p>Responsibly sourced</p>
+					<div class="description">
+						<p>We believe good coffee happens when great people come together to build longterm relationships. </p>
+					</div>
+				</div>
+			</div>
+			<div class="item">
+				<div class="icon aos-init aos-animate" data-aos-delay="200" data-aos="svg-dash">
+					<img src="//greatergoodsroasting.com/cdn/shop/files/Frame_224.png?v=1688586091&amp;width=40" alt="" width="40" height="40" loading="lazy" class="tw-block tw-overflow-hidden tw-object-cover tw-w-full tw-h-full" srcset="
+					//greatergoodsroasting.com/cdn/shop/files/Frame_224.png?v=1688586091&amp;width=80 2x,
+					//greatergoodsroasting.com/cdn/shop/files/Frame_224.png?v=1688586091&amp;width=40
+					" fetchpriority="auto" style="
+					object-position: center center;
+					">
+				</div>
+				<div class="text">
+					<p>Responsibly sourced</p>
+					<div class="description">
+						<p>We believe good coffee happens when great people come together to build longterm relationships. </p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+	@* <section>
+		<h1>Petifor</h1>
+		<h4>Dostunun sesini dinle</h4>
+		<p>Sakarya’da haftanın tüm günlerinde 24 saat acil veteriner hizmeti alabileceğiniz tek güvenilir adres Petheart’ı hemen şimdi arayın.</p>
+		<p>Hizmetlerimiz -></p>
+	</section>
+
+	<section>
+		<h2>Klinigimiz</h2>
+		<h4>sakarya petfior veteriner klinigi</h4>
+		<p>Veteriner Kliniğimiz, güncel tıbbi gelişmeleri takip ederek minik dostlarınızın semptomdan teşhise tüm sağlık ihtiyaçlarını karşılamayı, can dostlarımızın sesi olmayı misyon edinmiştir. Amacımız "Dostunun sesini dinle" sloganı ile minik dostlarınızın sesi olmak, hak ettikleri sağlıklı ve kaliteli yaşamı onlara sizin desteğinizle sunmaktır.</p>
+
+	</section>
+	<section>
+		<h2>Ekipimiz</h2>
+		<p>Vetipati Veteriner Kliniği ekibi olarak, sizlere ve hayvanlarınıza sakaryanın serdivan ilçesinde hizmet verirken vazgeçilmez değerlerimiz; Etik ve Deontolojik olarak Veteriner Hekim ünvanını en iyi şekilde temsil etmek, hayvanların yaşam kalitelerini mümkün olan en üst seviyede tutmak...</p>
+	</section> *@
+
+

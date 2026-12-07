@@ -8,6 +8,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="wwwroot\Images\1000_F_123392476_3f8kezZi9BhxY5Ht3udJRGMZt9eOms4g.jpg" />
+    <None Include="wwwroot\Images\1000_F_260713726_5DDRW9RtOac15sSpEyWPfp1SGX0RCP08.jpg" />
+    <None Include="wwwroot\Images\240_F_123392476_3f8kezZi9BhxY5Ht3udJRGMZt9eOms4g.jpg" />
+    <None Include="wwwroot\Images\240_F_297491760_lkuMPiSORCWxxf8Zg97rwlcEi7Rxyfia.jpg" />
+    <None Include="wwwroot\Images\wadwadaf.png" />
+    <None Include="wwwroot\Images\wadwadaf_upscaled.png" />
+    <None Include="wwwroot\Images\wow.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
       <PrivateAssets>all</PrivateAssets>

@@ -1,0 +1,278 @@
+﻿:root {
+    --bg-body: #efefef;
+    --bg-text: #1a172c;
+    --bg-text--secondary: #2a2545;/*nice*/
+    --bg-cat: #fed3c3;
+    --bg-button: #414042;
+    --bg-button2: #2a292a;
+    --kahve: #e9dfb8;
+}
+
+.wow-cat {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    height: 800px;
+    align-items: center;
+}
+
+.wow-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0; /* Keeps the image above the body's #efefef background */
+}
+
+.wow-item {
+    position: relative;
+    z-index: 1; /* Keeps your headings and text on top of the cat image */
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column; /* Stacks <h4> and <p> vertically in the 3rd column */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.wow-title {
+    font-size:6rem;
+}
+
+.wow-link {
+    font-size: 1.3rem;
+    background-color: var(--bg-text);
+    padding: 1rem 1.3rem;
+    border-radius: 25vh;
+    color: var(--bg-body);
+    transition: all 0.2s ease;
+}
+    .wow-link:hover {
+        background-color: var(--bg-text--secondary);
+        color: var(--bg-body);
+    }
+
+.wow-right {
+    gap:3rem;
+}
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+.second-section {
+    display: flex;
+    align-items: stretch;
+    margin: 4rem 8rem;
+    background-color: var(--bg-cat);
+    border-radius: 12px;
+    justify-content:space-between;
+    padding:0 4.5rem;
+    overflow: hidden; /* Clips the image corners to match the border-radius */
+    min-height: 450px;
+}
+
+    .second-section .item {
+        flex: 1;
+    }
+
+.references img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center; 
+    display: block; /* Removes tiny bottom whitespace under inline images */
+}
+
+.second-section .description {
+    /*padding: 4.5rem;*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+    .second-section .description .eyebrow {
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        opacity: 0.7;
+        margin-bottom: 0.75rem;
+    }
+
+    .second-section .description h2 {
+        font-size: 2.6rem;
+        line-height: 1.2;
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+    }
+
+    .second-section .description p {
+        font-size: 1.15rem;
+        line-height: 1.65;
+        opacity: 0.85;
+        max-width: 48ch;
+        margin-bottom: 2rem;
+    }
+
+.btn-primary {
+    display: inline-block;/*??*/
+    padding: 0.85rem 1.75rem;
+    background-color: var(--bg-text);
+    color: var(--bg-body);
+    font-weight: 600;
+    border-radius: 25vh;
+    transition: all 0.2s ease;
+}
+
+    .btn-primary:hover {
+        background-color: var(--bg-text--secondary);
+    }
+
+/*--------------------------------------------------------------------------------------------------------------------------------*/
+
+.dark-section {
+    background-color: var(--bg-text);
+    color: var(--bg-body);
+}
+
+.dark-first-section {
+    padding:4rem;
+    display:flex;
+    flex-direction:column;
+    gap:4rem;
+}
+
+.dark-card {
+    display:flex;
+    justify-content:center;
+    gap:2rem;
+
+}
+    .dark-card .text {
+        max-width: 48ch;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+    }
+        .dark-card .text h2{
+            margin-bottom:1rem;
+            font-size:3rem;
+            font-weight:300;
+            color:#ffffff;
+            text-shadow:0px 0px 12px rgb(0, 0, 0,0.5);
+        }
+        .dark-card .text p {
+            font-weight:200;
+            font-size:1.3rem;
+            opacity:0.8;
+        }
+.dark-card-img {
+    width: 480px;
+    height: 320px;
+    border-radius: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+    .dark-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+
+.middle-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 12rem;
+}
+
+.middle-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 12px;
+    overflow: hidden; /* Clips image top corners & text bottom corners */
+    width: 100%;
+}
+
+.middle-card-img {
+    width: 100%;
+    height: 400px;
+}
+
+    .middle-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+        display: block;
+    }
+
+.middle-card-content .text {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width: 100%; /* Forces white background to fill full card width */
+    background-color: var(--bg-body);
+    color: var(--bg-text);
+    padding: 2rem 2.5rem;
+}
+
+    .middle-card-content .text p:first-child {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--bg-text--secondary);
+        margin-bottom: 0.4rem;
+    }
+
+    .middle-card-content .text h2 {
+        font-size: 1.85rem;
+        font-weight: 800;
+        color: var(--bg-text);
+        margin-bottom: 0.75rem;
+    }
+
+    .middle-card-content .text p:last-child {
+        font-weight: 400;
+        line-height: 1.65;
+        opacity: 0.85;
+    }
+
+
+.dark-second-section {
+    padding: 2rem 4rem;
+}
+    .dark-second-section .header {
+        height: 100px;
+    }
+        .dark-second-section .header .second-header {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+    .dark-second-section .body {
+        display: flex;
+        justify-content: space-around;
+        padding: 0 2rem;
+    }
+        .dark-second-section .body .item {
+            padding: 1rem;
+        }
+            .dark-second-section .body .item .icon {
+                margin-bottom: 1rem;
+            }
+            .dark-second-section .body .item .text .description {
+                font-weight: 200;
+                opacity: 0.8;
+                margin-top: 0.5rem;
+            }
+            .dark-second-section .body .item .text p {
+            }

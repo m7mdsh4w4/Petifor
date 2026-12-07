@@ -1,3 +1,10 @@
+:root {
+    /* 1. Surfaces (Vuexy Indigo-Slate Dark Theme) */
+    --bg-body: #efefef; /* Main page background */
+    --bg-text: #1a172c; /* Sidebar & floating topbar surface */
+    --bg-cat: #f8c3af; /* Card & Table container surface */
+}
+
 /*===================================EXTERNAL===============================================*/
 ul, ol {
     list-style: none;
@@ -13,10 +20,10 @@ button, input, select, textarea {
     font: inherit;
 }
 
-img {
+/*img {
     display: block;
     max-width: 100%;
-}
+}*/
 
 table {
     border-collapse: collapse;
@@ -32,19 +39,22 @@ h1, h2, h3, h4, h5, h6, p{
 }
 
 a {
-    color: #ffd800;
+    color: black;
     text-decoration: none;
 }
     a:hover {
-        color: #00ff21
+        color: white;
     }
 
-body { 
-    font-family: 'Montserrat', sans-serif;/*GOTTA PUT MY FONT HERE*/
+body {
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
     background-color: #1f1f1f; /*dark*/
+    background-color: var(--bg-body); /*white*/
     color: #ffffff; /*white*/
+    color: var(--bg-text); /*dark*/
 
-    margin:0; /*activates when bootstrap is offline*/
+    margin: 0; /*activates when bootstrap is offline*/
     min-height: 100vh;
     display: grid;
     grid-template-rows: auto 1fr auto;

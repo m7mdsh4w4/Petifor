@@ -5,13 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Petifor</title>
     <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Petifor.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow">
             @if (User.IsInRole("Admin"))
                 {
                 <a class="nav-link" asp-area="" asp-controller="Admin" asp-action="Index">Admin</a>
@@ -40,7 +44,17 @@
     </div>
 
     <footer class="border-top">
-        footer
+        VETİPATİ VETERİNER KLİNİĞİ
+        Adres: İstiklal Mah. Bağlar Cad. No: 18/1 Serdivan / Sakarya
+        Tel: +90 541 403 77 66
+
+        E-posta: nurhakvetipati@gmail.com
+        Web: www.vetipativeteriner.com
+
+        Çalışma Saatlerimiz
+        Pazartesi - Cumartesi: 09:00 - 19:30
+        Pazar: 12:00 - 17:00
+        <b>Copyright © 2026 Vetipati Veteriner Kliniği. Tüm Hakları Saklıdır.</b>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
