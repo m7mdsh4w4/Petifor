@@ -1,7 +1,7 @@
 ﻿:root {
     --bg-body: #efefef;
     --bg-text: #1a172c;
-    --bg-text--secondary: #2a2545;/*nice*/
+    --bg-text--secondary: #2a2545; /*nice*/
     --bg-cat: #fed3c3;
     --bg-button: #414042;
     --bg-button2: #2a292a;
@@ -22,12 +22,12 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 0; /* Keeps the image above the body's #efefef background */
+    z-index: -1; /* Keeps the image above the body's #efefef background */
 }
 
 .wow-item {
     position: relative;
-    z-index: 1; /* Keeps your headings and text on top of the cat image */
+    z-index: 0; /* Keeps your headings and text on top of the cat image */
     flex: 1;
     min-width: 0;
     display: flex;
@@ -38,7 +38,7 @@
 }
 
 .wow-title {
-    font-size:6rem;
+    font-size: 6rem;
 }
 
 .wow-link {
@@ -49,13 +49,14 @@
     color: var(--bg-body);
     transition: all 0.2s ease;
 }
+
     .wow-link:hover {
         background-color: var(--bg-text--secondary);
         color: var(--bg-body);
     }
 
 .wow-right {
-    gap:3rem;
+    gap: 3rem;
 }
 
 /*--------------------------------------------------------------------------------------------------------------------------------*/
@@ -66,8 +67,8 @@
     margin: 4rem 8rem;
     background-color: var(--bg-cat);
     border-radius: 12px;
-    justify-content:space-between;
-    padding:0 4.5rem;
+    justify-content: space-between;
+    padding: 0 4.5rem;
     overflow: hidden; /* Clips the image corners to match the border-radius */
     min-height: 450px;
 }
@@ -79,8 +80,8 @@
 .references img {
     width: 100%;
     height: 100%;
-    object-fit: cover; 
-    object-position: center; 
+    object-fit: cover;
+    object-position: center;
     display: block; /* Removes tiny bottom whitespace under inline images */
 }
 
@@ -91,6 +92,7 @@
     justify-content: center;
     align-items: flex-start;
 }
+
     .second-section .description .eyebrow {
         font-size: 0.85rem;
         font-weight: 700;
@@ -116,11 +118,11 @@
     }
 
 .btn-primary {
-    display: inline-block;/*??*/
+    display: inline-block; /*??*/
     padding: 0.85rem 1.75rem;
     background-color: var(--bg-text);
     color: var(--bg-body);
-    font-weight: 600;
+    /*font-weight: 600;*/
     border-radius: 25vh;
     transition: all 0.2s ease;
 }
@@ -137,36 +139,39 @@
 }
 
 .dark-first-section {
-    padding:4rem;
-    display:flex;
-    flex-direction:column;
-    gap:4rem;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
 }
 
 .dark-card {
-    display:flex;
-    justify-content:center;
-    gap:2rem;
-
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
 }
+
     .dark-card .text {
         max-width: 48ch;
-        display:flex;
-        flex-direction:column;
-        justify-content:center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
-        .dark-card .text h2{
-            margin-bottom:1rem;
-            font-size:3rem;
-            font-weight:300;
-            color:#ffffff;
-            text-shadow:0px 0px 12px rgb(0, 0, 0,0.5);
+
+        .dark-card .text h2 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 300;
+            color: #ffffff;
+            text-shadow: 0px 0px 12px rgb(0, 0, 0,0.5);
         }
+
         .dark-card .text p {
-            font-weight:200;
-            font-size:1.3rem;
-            opacity:0.8;
+            font-weight: 200;
+            font-size: 1.3rem;
+            opacity: 0.8;
         }
+
 .dark-card-img {
     width: 480px;
     height: 320px;
@@ -214,11 +219,11 @@
     }
 
 .middle-card-content .text {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 100%; /* Forces white background to fill full card width */
-    background-color: var(--bg-body);
+    background-color: var(--bg-cat);
     color: var(--bg-text);
     padding: 2rem 2.5rem;
 }
@@ -235,7 +240,7 @@
     .middle-card-content .text h2 {
         font-size: 1.85rem;
         font-weight: 800;
-        color: var(--bg-text);
+        color: var(--bg-text--secondary);
         margin-bottom: 0.75rem;
     }
 
@@ -247,32 +252,95 @@
 
 
 .dark-second-section {
-    padding: 2rem 4rem;
+    padding: 2rem 5.5rem;
+    /*background-color:var(--bg-text--secondary);*/
 }
+
     .dark-second-section .header {
         height: 100px;
     }
+
         .dark-second-section .header .second-header {
             display: flex;
             justify-content: space-around;
             align-items: center;
         }
+        .dark-second-section .header .second-header h2{
+            font-weight:200;
+        }
 
     .dark-second-section .body {
         display: flex;
         justify-content: space-around;
-        padding: 0 2rem;
+       /* padding: 0 0.4rem;*/
     }
+
         .dark-second-section .body .item {
             padding: 1rem;
         }
+
             .dark-second-section .body .item .icon {
                 margin-bottom: 1rem;
             }
+
             .dark-second-section .body .item .text .description {
                 font-weight: 200;
                 opacity: 0.8;
                 margin-top: 0.5rem;
             }
+
             .dark-second-section .body .item .text p {
             }
+
+.dark-third-section {
+    padding: 4rem 6rem;
+}
+
+.contact-us {
+    overflow: hidden;
+    display: flex; /* no justify-content: center, nothing to center anymore */
+    align-items: stretch; /* both children take the full height of the section */
+    background-color: var(--bg-cat);
+    border-radius: 12px;
+}
+
+.contact-us-btn-content {
+    flex: 1; /* takes all remaining width, so no gap */
+    display: flex;
+    justify-content: center; /* centers the button horizontally in that area */
+    align-items: center; /* centers it vertically */
+    gap: 1rem;
+    color: var(--bg-text--secondary);
+}
+
+.contact-us-btn {
+    font-size: 1.3rem;
+    background-color: white;
+    padding: 1rem 1.3rem;
+    border-radius: 25vh;
+    color: var(--bg-text);
+    transition: all 0.2s ease;
+}
+
+    .contact-us-btn:hover {
+        background-color: var(--bg-text--secondary);
+        color: var(--bg-body);
+    }
+
+.contact-us-img {
+    width: 700px;
+    height: 450px;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding:2rem;
+
+}
+
+    .contact-us-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        border-radius: 12px;
+    }

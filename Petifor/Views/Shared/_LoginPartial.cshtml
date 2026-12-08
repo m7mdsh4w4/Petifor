@@ -1,15 +1,24 @@
 ﻿@using Microsoft.AspNetCore.Identity;
-@using Petifor.Models.Entities
+@using Petifor.Models.Entities;
 @inject SignInManager<ApplicationUser> signInManager;
+@inject UserManager<ApplicationUser> userManager;
 
 @if (signInManager.IsSignedIn(User))
-{
+{   
+    var currentUser = await userManager.GetUserAsync(User);
     @*LOGGED IN:*@
-    <form asp-controller="Account" asp-action="Logout" method="post" class="mx-3"><button type="submit" class="text-primary">Logout</button></form>
+    <div class="welcome">
+        <span class="welcome-text"> Hoş geldin, <b> @currentUser?.Name</b>  &nbsp;  &nbsp; <img src="~/Images/user.png" />  </span>
+    </div>
+    <a asp-controller="Account" asp-action="L" class="appointment logout-btn">Randevu Al</a>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form"><button type="submit" class="logout-btn">Cikis Yap</button></form>
 }
 else
 {
     @*==NOT==LOGGED IN:*@
-    <a class="m-3 text-danger" asp-controller="Account" asp-action="Login">Login</a>
-    <a class="text-danger" asp-controller="Account" asp-action="Register">Register</a>
+    @* <a class="m-3 text-danger" asp-controller="Account" asp-action="Login">Login</a>
+    <a class="text-danger" asp-controller="Account" asp-action="Register">Register</a> *@
+
+
+    <a asp-controller="Account" asp-action="Login" class="login-btn logout-btn">Giris Yap</a>
 }

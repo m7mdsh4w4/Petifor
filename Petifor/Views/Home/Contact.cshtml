@@ -1,0 +1,57 @@
+﻿@section Styles {
+    <link rel="stylesheet" href="~/css/contact.css" asp-append-version="true" />
+}
+<div class="contact-page">
+    <div class="content">
+        <div class="cl-container">
+            <div class="cl-row cl-align-items-stretch cl-justify-content-center cl-no-gutters">
+                <div class="cl-col-md-7">
+                    <div class="form cl-h-100 contact-wrap cl-p-5" style="border-radius:12px;">
+                        <h3 class="cl-text-center">Let's Talk</h3>
+                        <form class="cl-mb-5" method="post" id="contactForm" name="contactForm">
+                            <div class="cl-row">
+                                <div class="cl-col-md-6 cl-form-group cl-mb-3">
+                                    <label for="name" class="cl-col-form-label">Name *</label>
+                                    <input type="text" class="cl-form-control" name="name" id="name" placeholder="Your name">
+                                </div>
+                                <div class="cl-col-md-6 cl-form-group cl-mb-3">
+                                    <label for="email" class="cl-col-form-label">Email *</label>
+                                    <input type="email" class="cl-form-control" name="email" id="email" placeholder="Your email" required>
+                                </div>
+                            </div>
+
+                            <div class="cl-row">
+                                <div class="cl-col-md-12 cl-form-group cl-mb-3">
+                                    <label for="subject" class="cl-col-form-label">Subject</label>
+                                    <input type="text" class="cl-form-control" name="subject" id="subject" placeholder="Your subject">
+                                </div>
+                            </div>
+
+                            <div class="cl-row cl-mb-5">
+                                <div class="cl-col-md-12 cl-form-group cl-mb-3">
+                                    <label for="message" class="cl-col-form-label">Message *</label>
+                                    <textarea class="cl-form-control" name="message" id="message" cols="30" rows="4" placeholder="Write your message" required minlength="5"></textarea>
+                                </div>
+                            </div>
+                            <div class="cl-row cl-justify-content-center">
+                                <div class="cl-col-md-5 cl-form-group cl-text-center">
+                                    <input type="submit" value="Send Message" class="cl-btn cl-btn-block cl-btn-primary cl-rounded-0 cl-py-2 cl-px-4">
+                                    <span class="submitting"></span>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="form-message-warning" class="mt-4"></div>
+                        <div id="form-message-success">
+                            Your message was sent, thank you!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/snippet.js" asp-append-version="true"></script>
+}

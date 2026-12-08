@@ -46,6 +46,10 @@ a {
         color: white;
     }
 
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     font-family: "Outfit", sans-serif;
     font-optical-sizing: auto;

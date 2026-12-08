@@ -1,64 +1,90 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Petifor</title>
-    <script type="importmap"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Petifor.styles.css" asp-append-version="true" />
-    @await RenderSectionAsync("Styles", required: false)
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - Petifor</title>
+	<script type="importmap"></script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/Petifor.styles.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/css/navbar.css" asp-append-version="true" />
+	@await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow">
-            @if (User.IsInRole("Admin"))
-                {
-                <a class="nav-link" asp-area="" asp-controller="Admin" asp-action="Index">Admin</a>
-                }
-                else if (User.IsInRole("Vet"))
-                {
-                <a class="nav-link" asp-area="" asp-controller="Vets" asp-action="Index">Vet</a>
-                }
-                else
-                {
-                    <a class="nav-link fw-bold text-danger m-3" asp-area="" asp-controller="Home" asp-action="Index">Petifor</a>
-                    <a class="nav-link m-3" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Book">BOOOK</a>
-                }
-            @if (User.IsInRole("Customer"))
-                {
-                <a class="nav-link" asp-area="" asp-controller="Customers" asp-action="Index">Customer</a>
-                }
-            <partial name="_LoginPartial"/>
-        </nav>
-    </header>
-    <div class="">
-        <main role="main" class="">
-            @RenderBody()
-        </main>
-    </div>
+	@* <header>
+		<nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow">
+			@if (User.IsInRole("Vet"))
+			{
+				<a class="nav-link" asp-area="" asp-controller="Vets" asp-action="Index">Vet</a>
+			}
+			else
+			{
+				<a class="nav-link fw-bold text-danger m-3" asp-area="" asp-controller="Home" asp-action="Index">Petifor</a>
+				<a class="nav-link m-3" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+				<a class="nav-link" asp-area="" asp-controller="Home" asp-action="Book">BOOOK</a>
+			}
+			@if (User.IsInRole("Customer"))
+			{
+				<a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Customer</a>
+			}
+			<partial name="_LoginPartial" />
+		</nav>
+	</header> *@
+	<header>
+		<div class="petifor-nav">
+			<div class="nav-left">
+				<a class="logo" asp-controller="Home" asp-action="Index">
+					<h4>Petifor</h4>
+				</a>
+				<div class="nav-list">
+					<a asp-controller="Home" asp-action="Index" class="item">Ana Sayfa</a>
+					<a asp-controller="Home" asp-action="Index" class="item">Hizmetler</a>
+					<a asp-controller="Home" asp-action="Book" class="item">Randevularım</a>
+					<a asp-controller="Home" asp-action="Index" class="item">Hayvanlarım</a>
+					<a asp-controller="Home" asp-action="Contact" class="item">Iletisim</a>
+				</div>
+			</div>
+			<div class="nav-right">
+				<div class="nav-btns">
+					<partial name="_LoginPartial" />
+				</div>
+			</div>
+		</div>
+	</header>
 
-    <footer class="border-top">
-        VETİPATİ VETERİNER KLİNİĞİ
-        Adres: İstiklal Mah. Bağlar Cad. No: 18/1 Serdivan / Sakarya
-        Tel: +90 541 403 77 66
+    
+	<div class="">
+		<main role="main" class="">
 
-        E-posta: nurhakvetipati@gmail.com
-        Web: www.vetipativeteriner.com
+			@RenderBody()
+		</main>
+	</div>
+	<footer class="bg-body-tertiary text-center py-4 mt-auto border-top">
+		<div class="container">
+			<span class="text-body-secondary">&copy; 2026 Petifor. All rights reserved.</span>
+		</div>
+	</footer>
+	@* <footer class="border-top">
+		VETİPATİ VETERİNER KLİNİĞİ
+		Adres: İstiklal Mah. Bağlar Cad. No: 18/1 Serdivan / Sakarya
+		Tel: +90 541 403 77 66
 
-        Çalışma Saatlerimiz
-        Pazartesi - Cumartesi: 09:00 - 19:30
-        Pazar: 12:00 - 17:00
-        <b>Copyright © 2026 Vetipati Veteriner Kliniği. Tüm Hakları Saklıdır.</b>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+		E-posta: nurhakvetipati@gmail.com
+		Web: www.vetipativeteriner.com
+
+		Çalışma Saatlerimiz
+		Pazartesi - Cumartesi: 09:00 - 19:30
+		Pazar: 12:00 - 17:00
+		<b>Copyright © 2026 Vetipati Veteriner Kliniği. Tüm Hakları Saklıdır.</b>
+	</footer> *@
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="~/js/site.js" asp-append-version="true"></script>
+	<script src="~/js/navbar.js" asp-append-version="true"></script>
+	@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -58,7 +58,7 @@ namespace Petifor.Controllers
                     }
                 }
 
-                return RedirectToAction("Index", "Customers");
+                return RedirectToAction("Index", "Home");
             }
 
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
@@ -93,7 +93,7 @@ namespace Petifor.Controllers
             {
                 await _userManager.AddToRoleAsync(customer, "Customer");
                 await _signInManager.SignInAsync(customer, isPersistent: false);
-                return RedirectToAction("Index", "Customers");
+                return RedirectToAction("Index", "Home");
             }
 
             foreach (var error in result.Errors)

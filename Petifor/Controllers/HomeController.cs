@@ -17,6 +17,10 @@ namespace Petifor.Controllers
         {
             return View();
         }
+        public IActionResult Contact()
+        {
+            return View();
+        }
 
         [Authorize(Roles ="Admin")]
         public IActionResult Admin()
