@@ -4,21 +4,17 @@
 @inject UserManager<ApplicationUser> userManager;
 
 @if (signInManager.IsSignedIn(User))
-{   
+{
     var currentUser = await userManager.GetUserAsync(User);
     @*LOGGED IN:*@
     <div class="welcome">
         <span class="welcome-text"> Hoş geldin, <b> @currentUser?.Name</b>  &nbsp;  &nbsp; <img src="~/Images/user.png" />  </span>
     </div>
     <a asp-controller="Account" asp-action="L" class="appointment logout-btn">Randevu Al</a>
-    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form"><button type="submit" class="logout-btn">Cikis Yap</button></form>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form"><button type="submit" class="logout-btn">Çıkış Yap</button></form>
 }
 else
 {
     @*==NOT==LOGGED IN:*@
-    @* <a class="m-3 text-danger" asp-controller="Account" asp-action="Login">Login</a>
-    <a class="text-danger" asp-controller="Account" asp-action="Register">Register</a> *@
-
-
-    <a asp-controller="Account" asp-action="Login" class="login-btn logout-btn">Giris Yap</a>
+    <a asp-controller="Account" asp-action="Login" class="login-btn logout-btn">Giriş Yap</a>
 }

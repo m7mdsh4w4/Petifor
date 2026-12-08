@@ -42,10 +42,10 @@
 				</a>
 				<div class="nav-list">
 					<a asp-controller="Home" asp-action="Index" class="item">Ana Sayfa</a>
-					<a asp-controller="Home" asp-action="Index" class="item">Hizmetler</a>
+					<a asp-controller="Home" asp-action="Services" class="item">Hizmetler</a>
 					<a asp-controller="Home" asp-action="Book" class="item">Randevularım</a>
 					<a asp-controller="Home" asp-action="Index" class="item">Hayvanlarım</a>
-					<a asp-controller="Home" asp-action="Contact" class="item">Iletisim</a>
+					<a asp-controller="Home" asp-action="Contact" class="item">İletişim</a>
 				</div>
 			</div>
 			<div class="nav-right">
@@ -56,6 +56,7 @@
 		</div>
 	</header>
 
+
     
 	<div class="">
 		<main role="main" class="">
@@ -65,7 +66,7 @@
 	</div>
 	<footer class="bg-body-tertiary text-center py-4 mt-auto border-top">
 		<div class="container">
-			<span class="text-body-secondary">&copy; 2026 Petifor. All rights reserved.</span>
+			<span class="text-body-secondary">&copy; 2026 <a asp-controller="Home" asp-action="Index">Petifor.</a> All rights reserved.</span>
 		</div>
 	</footer>
 	@* <footer class="border-top">

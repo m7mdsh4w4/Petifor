@@ -1,11 +1,11 @@
 ﻿@using Petifor.ViewModels;
 @model LoginViewModel;
-
-<main class="d-flex align-items-center justify-content-center min-vh-100 bg-body-tertiary">
-    <div class="card shadow-sm" style="width: 380px">
-        <div class="card-body p-4">
-            <h1 class="fs-4 fw-semibold text-center mb-1">Hosgeldiniz</h1>
-            <p class="text-body-secondary text-center small mb-4">Hesabiniza giris yapin</p>
+<link rel="stylesheet" href="~/css/account.css"  />
+<div class="d-flex align-items-center justify-content-center min-vh-100 " style="background-color:#f9c7b2;">
+    <div class="card shadow-sm" style="width: 380px; border-radius:12px;">
+        <div class="card-body p-4a shadow" >
+            <h1 class="fs-4 fw-semibold text-center mb-1">Hoş geldiniz</h1>
+            <p class="text-body-secondary text-center small mb-4">Hesabınıza giriş yapın</p>
             <form asp-action="Login" method="post">
                 @Html.AntiForgeryToken()
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -14,7 +14,7 @@
                     @* <label for="email" class="form-label">Email</label>
                     <input type="email" class="form-control" id="email" autocomplete="username" required> *@
 
-                    <label asp-for="Email" class="form-label">Email</label>
+                    <label asp-for="Email" class="form-label">E-posta</label>
                     <input asp-for="Email" class="form-control" />
                     <span asp-validation-for="Email"></span>
                 </div>
@@ -22,7 +22,7 @@
                     @* <label for="password" class="form-label">Password</label>
                     <input type="password" class="form-control" id="password" autocomplete="current-password" required> *@
 
-                    <label asp-for="Password" class="form-label">Sifre</label>
+                    <label asp-for="Password" class="form-label">Şifre</label>
                     <input asp-for="Password" class="form-control" />
                     <span asp-validation-for="Password"></span>
                 </div>
@@ -30,13 +30,13 @@
                     <input class="form-check-input" type="checkbox" id="remember">
                     <label class="form-check-label small" for="remember">Remember me</label>
                 </div> *@
-                <button class="btn btn-primary w-100" type="submit">Giris Yap</button>
+                <button class="login-reg btn  w-100" type="submit" style="">Giriş Yap</button>
                 @* <input type="submit" value="Login" /> *@
             </form>
-            <p class="text-center small text-body-secondary mt-4 mb-0">Hesabin yokmu? <a asp-controller="Account" asp-action="Register" class="text-decoration-none">Uye ol</a></p>
+            <p class="text-center small text-body-secondary mt-4 mb-0">Hesabın yok mu? <a asp-controller="Account" asp-action="Register" class="">Üye ol</a></p>
         </div>
     </div>
-</main>
+</div>
 
 
 @section Scripts {

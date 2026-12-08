@@ -2,43 +2,39 @@
 @model RegisterViewModel;
 
 
-<main class="d-flex align-items-center justify-content-center min-vh-100 bg-body-tertiary">
-    <div class="card shadow-sm" style="width: 380px">
-        <div class="card-body p-4">
-            <h1 class="fs-4 fw-semibold text-center mb-1">Hosgeldiniz</h1>
-            <p class="text-body-secondary text-center small mb-4">Hesabiniza olusturun</p>
+<div class="d-flex align-items-center justify-content-center min-vh-100 " style="background-color:#f9c7b2;">
+    <div class="card shadow-sm" style="width: 380px; border-radius:12px;">
+        <div class="card-body p-4 shadow">
+            <h1 class="fs-4 fw-semibold text-center mb-1">Hoş geldiniz</h1>
+            <p class="text-body-secondary text-center small mb-4">Hesabınızı oluşturun</p>
             <form asp-action="Register" method="post">
                 @Html.AntiForgeryToken()
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                 <div class="mb-3">
-       
-                    <label asp-for="Name" class="form-label">Name</label>
+
+                    <label asp-for="Name" class="form-label">Adınız</label>
                     <input asp-for="Name" class="form-control" />
                     <span asp-validation-for="Name"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="Email" class="form-label">Email</label>
+                    <label asp-for="Email" class="form-label">E-posta</label>
                     <input asp-for="Email" class="form-control" />
                     <span asp-validation-for="Email"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="Password" class="form-label">Sifre</label>
+                    <label asp-for="Password" class="form-label">Şifre</label>
                     <input asp-for="Password" class="form-control" />
                     <span asp-validation-for="Password"></span>
                 </div>
                 <div class="mb-3">
-                    <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                    <label asp-for="ConfirmPassword" class="form-label">Şifre Tekrar</label>
                     <input asp-for="ConfirmPassword" class="form-control" />
                     <span asp-validation-for="ConfirmPassword"></span>
                 </div>
-                <button class="btn btn-primary w-100" type="submit">Uye Ol</button>
+                <button class="btn login-reg w-100" type="submit">Üye Ol</button>
             </form>
-            <p class="text-center small text-body-secondary mt-4 mb-0">Hesabin varmi? <a asp-controller="Account" asp-action="Login" class="text-decoration-none">Giris yap</a></p>
+            <p class="text-center small text-body-secondary mt-4 mb-0">Hesabın var mı? <a asp-controller="Account" asp-action="Login" class="text-decoration-none">Giriş yap</a></p>
         </div>
     </div>
-</main>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+</div>

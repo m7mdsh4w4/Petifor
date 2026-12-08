@@ -1,0 +1,52 @@
+﻿@model List<Petifor.Models.Entities.Service>
+@{
+    ViewData["Title"] = "Hizmetlerimiz";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/services.css" asp-append-version="true" />
+}
+
+<section class="services-page">
+    <div class="services-header">
+        <h1>Hizmetlerimiz</h1>
+        <p>Evcil dostlarınız için sunduğumuz veterinerlik hizmetleri, süreleri ve uzman hekim kadromuz.</p>
+    </div>
+
+    <div class="services-grid">
+        @foreach (var service in Model)
+        {
+            <div class="service-card">
+                <div class="service-card-top">
+                    <h3>@service.Name</h3>
+                    <span class="service-price">@service.Price ₺</span>
+                </div>
+
+                <div class="service-meta">
+                    <span>Süre: @service.Duration dk</span>
+                </div>
+
+                <div class="service-vets">
+                    <strong>İlgili Veterinerler:</strong>
+                    @if (service.Vets != null && service.Vets.Any())
+                    {
+                        <div class="vet-tags">
+                            @foreach (var vet in service.Vets)
+                            {
+                                <span class="vet-tag">@vet.Name</span>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Tüm uygun hekimler</span>
+                    }
+                </div>
+
+                <a asp-controller="Appointments" asp-action="Create" asp-route-serviceId="@service.ServiceId" class="book-btn">
+                    Randevu Al
+                </a>
+            </div>
+        }
+    </div>
+</section>
