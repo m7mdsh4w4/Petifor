@@ -6,7 +6,11 @@
             <div class="title">Pet Details</div>
             <div>
                 <a asp-action="Edit" asp-route-id="@Model.PetId" class="c-button">Edit</a>
-                <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="c-button bg-danger">Back</a>
+                <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="c-button">Back</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.PetId" class="c-button">Vaccines</a>
+                }
             </div>
         </div>
         <hr />

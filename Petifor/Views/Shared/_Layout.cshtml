@@ -15,25 +15,7 @@
 	@await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
-	@* <header>
-		<nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow">
-			@if (User.IsInRole("Vet"))
-			{
-				<a class="nav-link" asp-area="" asp-controller="Vets" asp-action="Index">Vet</a>
-			}
-			else
-			{
-				<a class="nav-link fw-bold text-danger m-3" asp-area="" asp-controller="Home" asp-action="Index">Petifor</a>
-				<a class="nav-link m-3" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-				<a class="nav-link" asp-area="" asp-controller="Home" asp-action="Book">BOOOK</a>
-			}
-			@if (User.IsInRole("Customer"))
-			{
-				<a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Customer</a>
-			}
-			<partial name="_LoginPartial" />
-		</nav>
-	</header> *@
+	
 	<header>
 		<div class="petifor-nav">
 			<div class="nav-left">

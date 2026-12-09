@@ -1,0 +1,36 @@
+﻿@model Petifor.ViewModels.VaccineRecordViewModel
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Add Vaccine Record</div>
+        </div>
+        <hr />
+        <div class="body">
+            <form asp-controller="VaccineRecords" asp-action="Create" method="post">
+                <div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
+                <input type="hidden" asp-for="PetId" />
+
+                <div class="c-form-row">
+                    <label asp-for="Name" class="c-form-label">Vaccine</label>
+                    <input asp-for="Name" class="c-input" maxlength="100" placeholder="e.g. Rabies" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="DateGiven" class="c-form-label">Date given</label>
+                    <input asp-for="DateGiven" type="date" class="c-input" required />
+                </div>
+
+                <div class="c-form-row">
+                    <label asp-for="NextDoseDate" class="c-form-label">Next dose (optional)</label>
+                    <input asp-for="NextDoseDate" type="date" class="c-input" />
+                </div>
+
+                <div class="c-form-actions">
+                    <a asp-action="Index" asp-route-petId="@Model.PetId" class="c-button">Cancel</a>
+                    <button type="submit" class="c-button">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

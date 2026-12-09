@@ -54,7 +54,7 @@ namespace Petifor.Controllers
                     }
                     else if (await _userManager.IsInRoleAsync(user, "Vet"))
                     {
-                        return RedirectToAction("Index", "Vets");
+                        return RedirectToAction("Index", "Home");
                     }
                 }
 

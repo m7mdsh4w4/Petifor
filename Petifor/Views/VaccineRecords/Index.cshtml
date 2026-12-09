@@ -1,0 +1,65 @@
+﻿@model Petifor.Models.Entities.Pet
+@{
+    var today = DateOnly.FromDateTime(DateTime.Today);
+}
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Vaccines of @Model.Name (owner: @Model.Customer.Name)</div>
+            <div>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="c-button bg-danger">Back</a>
+                }
+                <a asp-action="Create" asp-route-petId="@Model.PetId" class="add-button">Add Vaccine +</a>
+            </div>
+        </div>
+        <hr />
+        <div class="body">
+            <div class="se-card cu-card table-titles">
+                <div class="item">Vaccine</div>
+                <div class="item">Given</div>
+                <div class="item">Next dose</div>
+                <div class="item" style="visibility:hidden">Edit</div>
+                <div class="item" style="visibility:hidden">Delete</div>
+            </div>
+
+            @foreach (var v in Model.Vaccines.OrderByDescending(v => v.DateGiven))
+            {
+                <div class="se-card cu-card">
+                    <div class="item">@v.Name</div>
+                    <div class="item">@v.DateGiven.ToString("dd/MM/yyyy")</div>
+                    <div class="item">
+                        @if (v.NextDoseDate == null)
+                        {
+                            <span>-</span>
+                        }
+                        else
+                        {
+                            @v.NextDoseDate.Value.ToString("dd/MM/yyyy")
+                            if (v.NextDoseDate < today)
+                            {
+                                <span class="dash-badge">overdue</span>
+                            }
+                        }
+                    </div>
+                    <div class="item">
+                        <a asp-action="Edit" asp-route-id="@v.VaccineRecordId" class="c-button">Edit</a>
+                    </div>
+                    <div class="item">
+                        <form asp-action="Delete" asp-route-id="@v.VaccineRecordId" method="post"
+                              onsubmit="return confirm('Delete this vaccine record?');">
+                            <button type="submit" class="c-button bg-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            }
+
+            @if (!Model.Vaccines.Any())
+            {
+                <div class="dash-muted px-4 py-3">No vaccine records yet.</div>
+            }
+        </div>
+    </div>
+</section>

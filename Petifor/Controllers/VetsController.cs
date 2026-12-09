@@ -45,6 +45,8 @@ namespace Petifor.Controllers
             model.UserName = model.Email;
             ModelState.Remove(nameof(model.UserName));
 
+            await ValidateHoursAsync(model);
+
             if (string.IsNullOrWhiteSpace(Password))
                 ModelState.AddModelError(string.Empty, "Password is required.");
 
@@ -70,7 +72,7 @@ namespace Petifor.Controllers
         // ---------- EDIT ----------
         [HttpGet]
         public async Task<IActionResult> Edit(string id)
-        {
+        {   
             if (string.IsNullOrEmpty(id)) return NotFound();
 
             var vet = await _context.Vets
@@ -93,6 +95,8 @@ namespace Petifor.Controllers
             if (vet == null) return NotFound();
 
             ModelState.Remove(nameof(model.UserName));
+
+            await ValidateHoursAsync(model);
 
             if (!ModelState.IsValid)
             {
@@ -213,6 +217,22 @@ namespace Petifor.Controllers
             return _context.Appointments.AnyAsync(a =>
                 a.Vet.Id == vetId &&
                 (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Active));
+        }
+        private async Task ValidateHoursAsync(Vet model)
+        {
+            if (model.FinishingHour <= model.StartingHour)
+            {
+                ModelState.AddModelError(nameof(Vet.FinishingHour), "Finishing hour must be after starting hour.");
+                return;
+            }
+
+            var clinic = await _context.Clinics.FirstOrDefaultAsync();
+            if (clinic != null &&
+                (model.StartingHour < clinic.StartingHour || model.FinishingHour > clinic.FinishingHour))
+            {
+                ModelState.AddModelError(string.Empty,
+                    $"Vet hours must be within the clinic hours ({clinic.StartingHour:HH:mm} - {clinic.FinishingHour:HH:mm}).");
+            }
         }
     }
 }
