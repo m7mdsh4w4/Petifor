@@ -3,6 +3,11 @@
     var owner = ViewBag.Owner as Petifor.Models.Entities.Customer;
     var isAdmin = User.IsInRole("Admin");
 }
+<style>
+    main {
+        background-color: #fed3c3;
+    }
+</style>
 
 <section class="container">
     <div class="c-table">
@@ -11,7 +16,7 @@
             <div>
                 @if (isAdmin)
                 {
-                    <a asp-controller="Admin" asp-action="Customers" class="c-button bg-danger">Back</a>
+                    <a asp-controller="Admin" asp-action="Customers" class="c-button ">Back</a>
                 }
                 <a asp-action="Create" asp-route-customerId="@(isAdmin ? owner?.Id : null)" class="add-button">Add a Pet +</a>
             </div>

@@ -10,7 +10,7 @@
     <div class="welcome">
         <span class="welcome-text"> Hoş geldin, <b> @currentUser?.Name</b>  &nbsp;  &nbsp; <img src="~/Images/user.png" />  </span>
     </div>
-    <a asp-controller="Account" asp-action="L" class="appointment logout-btn">Randevu Al</a>
+    <a asp-controller="Appointments" asp-action="Create" class="appointment logout-btn">Randevu Al</a>
     <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form"><button type="submit" class="logout-btn">Çıkış Yap</button></form>
 }
 else

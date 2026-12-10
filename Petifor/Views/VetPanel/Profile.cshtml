@@ -1,0 +1,54 @@
+﻿@model Petifor.Models.Entities.Vet
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">My Profile</div>
+        </div>
+        <hr />
+        <div class="body">
+            @if (TempData["Error"] != null)
+            {
+                <div class="text-danger px-4 pt-3">@TempData["Error"]</div>
+            }
+            @if (TempData["Message"] != null)
+            {
+                <div class="px-4 pt-3">@TempData["Message"]</div>
+            }
+
+            <div class="c-form-row"><span class="c-form-label">Name</span><span>@Model.Name</span></div>
+            <div class="c-form-row"><span class="c-form-label">Email</span><span>@Model.Email</span></div>
+            <div class="c-form-row"><span class="c-form-label">Specialities</span><span>@Model.Specialities</span></div>
+            <div class="c-form-row">
+                <span class="c-form-label">Services</span>
+                <span>
+                    @if (Model.Services.Any())
+                    {
+                        @string.Join(", ", Model.Services.Select(s => s.Name))
+                    }
+                    else
+                    {
+                        <span class="dash-muted">None assigned (ask the admin)</span>
+                    }
+                </span>
+            </div>
+
+            <hr />
+            <form asp-controller="VetPanel" asp-action="UpdateHours" method="post">
+                <div class="c-form-row">
+                    <label for="startingHour" class="c-form-label">Starting hour</label>
+                    <input id="startingHour" name="startingHour" type="time" class="c-input"
+                           value="@Model.StartingHour.ToString("HH:mm")" required />
+                </div>
+                <div class="c-form-row">
+                    <label for="finishingHour" class="c-form-label">Finishing hour</label>
+                    <input id="finishingHour" name="finishingHour" type="time" class="c-input"
+                           value="@Model.FinishingHour.ToString("HH:mm")" required />
+                </div>
+                <div class="c-form-actions">
+                    <button type="submit" class="c-button">Update hours</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

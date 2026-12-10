@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Petifor.Models.Entities.Appointment>
+@{
+    var pending = (List<Petifor.Models.Entities.Appointment>)ViewBag.Pending;
+}
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">Welcome, @ViewBag.VetName</div>
+            <a asp-controller="Appointments" asp-action="Index" class="c-button">All my appointments</a>
+        </div>
+        <hr />
+        <div class="body">
+            <h5 class="mb-3">Waiting for your answer (@pending.Count)</h5>
+            @foreach (var a in pending)
+            {
+                <div class="se-card cu-card">
+                    <div class="item">@a.Date.ToString("dd/MM/yyyy")</div>
+                    <div class="item">@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</div>
+                    <div class="item">@a.Pet.Name</div>
+                    <div class="item">@a.Service.Name</div>
+                    <div class="item">@a.Customer.Name</div>
+                    <div class="item"><a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="c-button">Review</a></div>
+                </div>
+            }
+            @if (!pending.Any())
+            {
+                <div class="dash-muted mb-3">No pending requests.</div>
+            }
+
+            <h5 class="mt-4 mb-3">Today's schedule</h5>
+            @foreach (var a in Model)
+            {
+                <div class="se-card cu-card">
+                    <div class="item">@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</div>
+                    <div class="item">@a.Pet.Name</div>
+                    <div class="item">@a.Service.Name</div>
+                    <div class="item">@a.Customer.Name</div>
+                    <div class="item">@a.Status</div>
+                    <div class="item"><a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="c-button">Open</a></div>
+                </div>
+            }
+            @if (!Model.Any())
+            {
+                <div class="dash-muted">Nothing scheduled for today.</div>
+            }
+        </div>
+    </div>
+</section>

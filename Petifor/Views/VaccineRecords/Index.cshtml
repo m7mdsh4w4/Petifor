@@ -10,7 +10,11 @@
             <div>
                 @if (User.IsInRole("Admin"))
                 {
-                    <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="c-button bg-danger">Back</a>
+                    <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="c-button">Back</a>
+                }
+                else
+                {
+                    <a asp-controller="Appointments" asp-action="Index" class="c-button">Back</a>
                 }
                 <a asp-action="Create" asp-route-petId="@Model.PetId" class="add-button">Add Vaccine +</a>
             </div>
@@ -50,7 +54,7 @@
                     <div class="item">
                         <form asp-action="Delete" asp-route-id="@v.VaccineRecordId" method="post"
                               onsubmit="return confirm('Delete this vaccine record?');">
-                            <button type="submit" class="c-button bg-danger">Delete</button>
+                            <button type="submit" class="c-button">Delete</button>
                         </form>
                     </div>
                 </div>

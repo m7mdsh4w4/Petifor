@@ -1,0 +1,75 @@
+﻿@model IEnumerable<Petifor.Models.Entities.Appointment>
+@using Petifor.Models.Enums
+@{
+    var isVet = User.IsInRole("Vet");
+    var isCustomer = User.IsInRole("Customer");
+    var current = ViewBag.Status as AppointmentStatus?;
+}
+
+<section class="container">
+    <div class="c-table">
+        <div class="header">
+            <div class="title">@(isCustomer ? "My Appointments" : isVet ? "My Appointments" : "All Appointments")</div>
+            <div>
+                @if (isCustomer)
+                {
+                    <a asp-action="Create" class="add-button">Book Appointment +</a>
+                }
+            </div>
+        </div>
+        <hr />
+        <div class="body">
+            <div class="mb-3">
+                <a asp-action="Index" class="c-button">All</a>
+                @foreach (var s in Enum.GetValues<AppointmentStatus>())
+                {
+                    <a asp-action="Index" asp-route-status="@s" class="c-button">@s</a>
+                }
+            </div>
+
+            <div class="se-card cu-card table-titles">
+                <div class="item">Date</div>
+                <div class="item">Time</div>
+                <div class="item">Pet</div>
+                <div class="item">Service</div>
+                @if (!isCustomer)
+                {
+                    <div class="item">Customer</div>
+                }
+                @if (!isVet)
+                {
+                    <div class="item">Vet</div>
+                }
+                <div class="item">Status</div>
+                <div class="item" style="visibility:hidden">Details</div>
+            </div>
+
+            @foreach (var a in Model)
+            {
+                <div class="se-card cu-card">
+                    <div class="item">@a.Date.ToString("dd/MM/yyyy")</div>
+                    <div class="item">@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</div>
+                    <div class="item">@a.Pet.Name</div>
+                    <div class="item">@a.Service.Name</div>
+                    @if (!isCustomer)
+                    {
+                        <div class="item">@a.Customer.Name</div>
+                    }
+                    @if (!isVet)
+                    {
+                        <div class="item">@a.Vet.Name</div>
+                    }
+                    <div class="item">@a.Status</div>
+                    <div class="item">
+                        <a asp-action="Details" asp-route-id="@a.AppointmentId" class="c-button">Details</a>
+                    </div>
+                </div>
+            }
+
+            @if (!Model.Any())
+            {
+                <div class="dash-muted px-4 py-3">No appointments.</div>
+            }
+        </div>
+    </div>
+</section>
