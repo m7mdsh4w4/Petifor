@@ -1,9 +1,9 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Petifor Admin</title>
+    <title>@ViewData["Title"] - Petifor Yönetim</title>
 
     <!-- Bootstrap 5 -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
@@ -11,50 +11,73 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Custom Admin CSS -->
-    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <!-- tells Bootstrap to use that font everywhere (Bootstrap's own font variable) -->
+    <style>
+            :root {
+                --bs-body-font-family: 'Public Sans', sans-serif;
+            }
+    </style>
 </head>
-<body class="">
-        <!-- Admin Sidebar -->
-        <aside class="admin_sidebar">
-            <a class="admin_logo" asp-controller="Admin" asp-action="Index">Petifor</a>
-            <hr />
-            
-            <ul class="admin_nav">
-                <!--•-->
-                <li class="item">
-                    <a class="" asp-controller="Admin" asp-action="Index">• Dashboard</a>
-                </li>
-                <li class="item">
-                    <a class="" asp-controller="Admin" asp-action="Clinic">• Clinic</a>
-                </li>
-                <li class="item">
-                    <a class="" asp-controller="Admin" asp-action="Services">• Services</a>
-                </li>
-                <li class="item">
-                    <a class="" asp-controller="Admin" asp-action="Vets">• Vets</a>
-                </li>
-                <li class="item">
-                <a class="" asp-controller="Admin" asp-action="Customers">• Customers</a>
-                </li>
-            </ul>
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    string Active(bool on) => on ? "active" : "";
+}
+<body>
+    <div class="container-fluid" style="padding:0px !important;">
+        <div class="row g-0 min-vh-100">
 
-            <form asp-controller="Account" asp-action="Logout" method="post" class="admin_logout">
-                <button type="submit" class="admin_logout_button">Logout</button>
-            </form>
-        </aside>
+            <!-- Yan menü -->
+            <aside class="col-12 col-md-3 col-xl-2 bg-dark text-white d-flex flex-column p-3">
+                <a class="fs-4 fw-bold text-white text-decoration-none" asp-controller="Admin" asp-action="Index">Petifor</a>
+                <hr />
 
-        <!-- Main Content Area -->
-        <div class="admin_main_content">
-            <header >
-                <h5>Welcome</h5>
-                <span>@User.Identity?.Name</span>
-            </header>
+                <ul class="nav nav-pills flex-column gap-1 mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link text-white @Active(controller == "Admin" && action == "Index")"
+                           asp-controller="Admin" asp-action="Index">Panel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white @Active(controller == "Admin" && action == "Clinic")"
+                           asp-controller="Admin" asp-action="Clinic">Klinik</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white @Active((controller == "Admin" && action == "Services") || controller == "Services")"
+                           asp-controller="Admin" asp-action="Services">Hizmetler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white @Active((controller == "Admin" && action == "Vets") || controller == "Vets")"
+                           asp-controller="Admin" asp-action="Vets">Veterinerler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white @Active((controller == "Admin" && action == "Customers") || controller == "Customers" || controller == "Pets" || controller == "VaccineRecords")"
+                           asp-controller="Admin" asp-action="Customers">Müşteriler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white @Active(controller == "Appointments")"
+                           asp-controller="Appointments" asp-action="Index">Randevular</a>
+                    </li>
+                </ul>
 
-            <main class="admin_main">
-                @RenderBody()
-            </main>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="mt-auto">
+                    <button type="submit" class="btn btn-outline-light w-100">Çıkış Yap</button>
+                </form>
+            </aside>
+
+            <!-- Ana içerik -->
+            <div class="col d-flex flex-column">
+                <header class="d-flex justify-content-between align-items-center bg-white border-bottom px-4 py-3">
+                    <h5 class="mb-0">Hoş geldiniz</h5>
+                    <span class="text-muted">@User.Identity?.Name</span>
+                </header>
+
+                <main class="flex-grow-1 bg-body-tertiary">
+                    @RenderBody()
+                </main>
+            </div>
+
         </div>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

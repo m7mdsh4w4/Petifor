@@ -1,75 +1,67 @@
 ﻿@model Petifor.Models.Entities.Clinic
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Clinic Working Hours</div>
+<div class="container my-4">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Klinik Çalışma Saatleri</h5>
             <div>
-                <button type="button" id="editBtn" class="c-button" onclick="enableEdit()">Edit</button>
-                <button type="button" id="cancelBtn" class="c-button" onclick="cancelEdit()" style="display: none;">Cancel</button>
+                <button type="button" id="editBtn" class="btn btn-outline-primary btn-sm" onclick="enableEdit()">Düzenle</button>
+                <button type="button" id="cancelBtn" class="btn btn-outline-secondary btn-sm d-none" onclick="cancelEdit()">Vazgeç</button>
             </div>
         </div>
-        <hr />
-        <div class="body">
+
+        <div class="card-body">
             @if (TempData["Error"] != null)
             {
-                <div class="text-danger px-4 pt-3">@TempData["Error"]</div>
+                <div class="alert alert-danger">@TempData["Error"]</div>
             }
-            <div class="se-card table-titles">
-                <div class="item">From (Opening)</div>
-                <div class="item">To (Closing)</div>
-                <div class="item" style="visibility:hidden">Spacer</div>
-                <div class="item" style="visibility:hidden">Spacer</div>
-                <div class="item" style="visibility:hidden">Action</div>
-            </div>
-            
-            <form asp-controller="Admin" asp-action="UpdateClinicHours" method="post">
+
+            <form id="hoursForm" asp-controller="Admin" asp-action="UpdateClinicHours" method="post">
                 <input type="hidden" asp-for="ClinicId" />
 
-                <div class="se-card">
-                    <div class="item">
-                        <input asp-for="StartingHour" type="time" class="c-input" disabled />
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label asp-for="StartingHour" class="form-label">Açılış Saati</label>
+                        <input asp-for="StartingHour" type="time" class="form-control" disabled />
                     </div>
-                    <div class="item">
-                        <input asp-for="FinishingHour" type="time" class="c-input" disabled />
+                    <div class="col-md-4">
+                        <label asp-for="FinishingHour" class="form-label">Kapanış Saati</label>
+                        <input asp-for="FinishingHour" type="time" class="form-control" disabled />
                     </div>
-                    <div class="item"></div>
-                    <div class="item"></div>
-                    <div class="item f-end">
-                        <button type="submit" id="applyBtn" class="c-button" style="display: none;">Apply</button>
+                    <div class="col-md-4 text-md-end">
+                        <button type="submit" id="applyBtn" class="btn btn-primary d-none">Kaydet</button>
                     </div>
                 </div>
             </form>
         </div>
     </div>
-</section>
+</div>
 
 @section Scripts {
     <script>
-        let originalValues = {};
+        const inputs = document.querySelectorAll('#hoursForm input[type="time"]');
+        let original = [];
+
+        function show(id, visible) {
+            document.getElementById(id).classList.toggle('d-none', !visible);
+        }
 
         function enableEdit() {
-            document.querySelectorAll('.c-input').forEach((input, index) => {
-                // Save the original value before unlocking
-                originalValues[index] = input.value;
-                input.disabled = false;
-            });
-
-            document.getElementById('editBtn').style.display = 'none';
-            document.getElementById('cancelBtn').style.display = 'inline-block';
-            document.getElementById('applyBtn').style.display = 'inline-block';
+            original = [...inputs].map(i => i.value);   // kayıtlı değerleri hatırla
+            inputs.forEach(i => i.disabled = false);
+            show('editBtn', false);
+            show('cancelBtn', true);
+            show('applyBtn', true);
         }
 
         function cancelEdit() {
-            document.querySelectorAll('.c-input').forEach((input, index) => {
-                // Restore the original value and lock the input again
-                input.value = originalValues[index];
-                input.disabled = true;
+            inputs.forEach((i, n) => {
+                i.value = original[n];                   // kayıtlı değerleri geri koy
+                i.disabled = true;
             });
-
-            document.getElementById('cancelBtn').style.display = 'none';
-            document.getElementById('applyBtn').style.display = 'none';
-            document.getElementById('editBtn').style.display = 'inline-block';
+            show('editBtn', true);
+            show('cancelBtn', false);
+            show('applyBtn', false);
         }
     </script>
 }

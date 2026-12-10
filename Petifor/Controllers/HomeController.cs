@@ -21,10 +21,6 @@ namespace Petifor.Controllers
         }
 
         [Authorize]
-        public IActionResult Book()
-        {
-            return View();
-        }
         public IActionResult Contact()
         {
             return View();
@@ -39,21 +35,21 @@ namespace Petifor.Controllers
             return View(services);
         }
 
-        [Authorize(Roles ="Admin")]
-        public IActionResult Admin()
-        {
-            return View();
-        }
-        [Authorize(Roles ="Customer")]
-        public IActionResult Customer()
-        {
-            return View();
-        }
-        [Authorize(Roles ="Vet")]
-        public IActionResult Vet()
-        {
-            return View();
-        }
+        //[Authorize(Roles ="Admin")]
+        //public IActionResult Admin()
+        //{
+        //    return View();
+        //}
+        //[Authorize(Roles ="Customer")]
+        //public IActionResult Customer()
+        //{
+        //    return View();
+        //}
+        //[Authorize(Roles ="Vet")]
+        //public IActionResult Vet()
+        //{
+        //    return View();
+        //}
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

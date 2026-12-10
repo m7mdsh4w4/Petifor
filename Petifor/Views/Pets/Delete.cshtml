@@ -1,39 +1,27 @@
 ﻿@model Petifor.Models.Entities.Pet
-<style>
-    main {
-        background-color: #fed3c3;
-    }
-</style>
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Delete Pet</div>
-            <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="c-button">Cancel</a>
-        </div>
-        <hr />
-        <div class="body">
-            <div asp-validation-summary="ModelOnly" class="text-danger px-4 pt-3"></div>
 
-            <div class="c-form-row">
-                <span class="c-form-label">Confirmation</span>
-                <span>Are you sure you want to permanently delete <strong>@Model.Name</strong> (@Model.Type, @Model.Breed)?</span>
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-danger">
+                <div class="card-header"><h5 class="mb-0">Evcil Hayvanı Sil</h5></div>
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <p><strong>@Model.Name</strong> (@Model.Type, @Model.Breed) adlı evcil hayvanı kalıcı olarak silmek istediğinizden emin misiniz?</p>
+
+                    @if (Model.Vaccines.Any())
+                    {
+                        <div class="alert alert-warning">Bu işlem @Model.Vaccines.Count aşı kaydını da siler.</div>
+                    }
+
+                    <form asp-controller="Pets" asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
+                        <input type="hidden" name="id" value="@Model.PetId" />
+                        <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="btn btn-outline-secondary">Vazgeç</a>
+                        <button type="submit" class="btn btn-danger">Evet, Sil</button>
+                    </form>
+                </div>
             </div>
-
-            @if (Model.Vaccines.Any())
-            {
-                <div class="c-form-row">
-                    <span class="c-form-label">Warning</span>
-                    <span>This also deletes its @Model.Vaccines.Count vaccine record(s).</span>
-                </div>
-            }
-
-            <form asp-controller="Pets" asp-action="Delete" method="post">
-                <input type="hidden" name="id" value="@Model.PetId" />
-                <div class="c-form-actions">
-                    <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="c-button">Cancel</a>
-                    <button type="submit" class="c-button">Confirm Delete</button>
-                </div>
-            </form>
         </div>
     </div>
-</section>
+</div>

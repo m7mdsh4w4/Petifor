@@ -2,84 +2,100 @@
 @using Petifor.Models.Enums
 @{
     var isStaff = User.IsInRole("Admin") || User.IsInRole("Vet");
+    var isCustomer = User.IsInRole("Customer");
     var started = Model.Date.ToDateTime(Model.StartingHour) <= DateTime.Now;
     var open = Model.Status == AppointmentStatus.Pending || Model.Status == AppointmentStatus.Active;
 }
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Appointment Details</div>
-            <a asp-action="Index" class="c-button">Back</a>
+<div class="container my-4">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Randevu Detayı</h5>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Geri</a>
         </div>
-        <hr />
-        <div class="body">
+
+        <div class="card-body">
             @if (TempData["Error"] != null)
             {
-                <div class="text-danger px-4 pt-3">@TempData["Error"]</div>
+                <div class="alert alert-danger">@TempData["Error"]</div>
             }
 
-            <div class="c-form-row"><span class="c-form-label">Status</span><span>@Model.Status</span></div>
-            <div class="c-form-row"><span class="c-form-label">Date</span><span>@Model.Date.ToString("dd/MM/yyyy")</span></div>
-            <div class="c-form-row"><span class="c-form-label">Time</span><span>@Model.StartingHour.ToString("HH:mm") - @Model.FinishingHour.ToString("HH:mm")</span></div>
-            <div class="c-form-row"><span class="c-form-label">Service</span><span>@Model.Service.Name</span></div>
-            <div class="c-form-row"><span class="c-form-label">Price</span><span>@Model.Price ₺</span></div>
-            <div class="c-form-row"><span class="c-form-label">Vet</span><span>@Model.Vet.Name</span></div>
-            <div class="c-form-row"><span class="c-form-label">Customer</span><span>@Model.Customer.Name</span></div>
-            <div class="c-form-row"><span class="c-form-label">Pet</span><span>@Model.Pet.Name (@Model.Pet.Type)</span></div>
-            <div class="c-form-row"><span class="c-form-label">Reason</span><span>@Model.Reason</span></div>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Durum</dt>
+                <dd class="col-sm-9"><span class="badge @Model.Status.BadgeClass()">@Model.Status.ToTurkish()</span></dd>
 
-            @if (!string.IsNullOrEmpty(Model.ExamNote))
-            {
-                <div class="c-form-row"><span class="c-form-label">Exam note</span><span>@Model.ExamNote</span></div>
-            }
+                <dt class="col-sm-3">Tarih</dt>
+                <dd class="col-sm-9">@Model.Date.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-3">Saat</dt>
+                <dd class="col-sm-9">@Model.StartingHour.ToString("HH:mm") - @Model.FinishingHour.ToString("HH:mm")</dd>
+
+                <dt class="col-sm-3">Hizmet</dt>
+                <dd class="col-sm-9">@Model.Service.Name</dd>
+
+                <dt class="col-sm-3">Ücret</dt>
+                <dd class="col-sm-9">@Model.Price ₺</dd>
+
+                <dt class="col-sm-3">Veteriner</dt>
+                <dd class="col-sm-9">@Model.Vet.Name</dd>
+
+                <dt class="col-sm-3">Müşteri</dt>
+                <dd class="col-sm-9">@Model.Customer.Name</dd>
+
+                <dt class="col-sm-3">Hayvan</dt>
+                <dd class="col-sm-9">@Model.Pet.Name (@Model.Pet.Type)</dd>
+
+                <dt class="col-sm-3">Sebep</dt>
+                <dd class="col-sm-9">@Model.Reason</dd>
+
+                @if (!string.IsNullOrEmpty(Model.ExamNote))
+                {
+                    <dt class="col-sm-3">Muayene Notu</dt>
+                    <dd class="col-sm-9">@Model.ExamNote</dd>
+                }
+            </dl>
 
             <hr />
 
-            @* ----- actions ----- *@
-            <div class="c-form-actions" style="justify-content:flex-start">
+            <div class="d-flex flex-wrap gap-2">
                 @if (isStaff && Model.Status == AppointmentStatus.Pending)
                 {
                     <form asp-action="Approve" asp-route-id="@Model.AppointmentId" method="post">
-                        <button type="submit" class="c-button">Approve</button>
+                        <button type="submit" class="btn btn-success">Onayla</button>
                     </form>
                     <form asp-action="Reject" asp-route-id="@Model.AppointmentId" method="post"
-                          onsubmit="return confirm('Reject this appointment?');">
-                        <button type="submit" class="c-button bg-danger">Reject</button>
+                          onsubmit="return confirm('Bu randevu reddedilsin mi?');">
+                        <button type="submit" class="btn btn-outline-danger">Reddet</button>
                     </form>
                 }
 
-                @if (User.IsInRole("Customer") && open && !started)
+                @if (isCustomer && open && !started)
                 {
-                    <a asp-action="Edit" asp-route-id="@Model.AppointmentId" class="c-button">Edit</a>
+                    <a asp-action="Edit" asp-route-id="@Model.AppointmentId" class="btn btn-outline-primary">Düzenle</a>
                 }
 
                 @if (open && (isStaff || !started))
                 {
                     <form asp-action="Cancel" asp-route-id="@Model.AppointmentId" method="post"
-                          onsubmit="return confirm('Cancel this appointment?');">
-                        <button type="submit" class="c-button bg-danger">Cancel appointment</button>
+                          onsubmit="return confirm('Bu randevu iptal edilsin mi?');">
+                        <button type="submit" class="btn btn-outline-danger">Randevuyu İptal Et</button>
                     </form>
                 }
 
                 @if (isStaff)
                 {
-                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.Pet.PetId" class="c-button">Pet vaccines</a>
+                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.Pet.PetId" class="btn btn-outline-secondary">Hayvanın Aşıları</a>
                 }
             </div>
 
             @if (isStaff && Model.Status == AppointmentStatus.Active)
             {
-                <form asp-action="Complete" asp-route-id="@Model.AppointmentId" method="post">
-                    <div class="c-form-row">
-                        <label for="examNote" class="c-form-label">Exam note</label>
-                        <textarea id="examNote" name="examNote" class="c-input" rows="4" maxlength="2000" required></textarea>
-                    </div>
-                    <div class="c-form-actions">
-                        <button type="submit" class="c-button">Mark as completed</button>
-                    </div>
+                <form asp-action="Complete" asp-route-id="@Model.AppointmentId" method="post" class="border-top mt-4 pt-3">
+                    <label for="examNote" class="form-label">Muayene Notu</label>
+                    <textarea id="examNote" name="examNote" class="form-control mb-3" rows="4" maxlength="2000" required></textarea>
+                    <button type="submit" class="btn btn-primary">Tamamlandı Olarak İşaretle</button>
                 </form>
             }
         </div>
     </div>
-</section>
+</div>

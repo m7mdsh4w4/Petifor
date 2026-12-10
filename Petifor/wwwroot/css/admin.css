@@ -1,34 +1,27 @@
-﻿:root {
-    /* ==========================================================================
-       THEME VARIABLES (Change these anytime to re-skin the entire Admin panel)
-       ========================================================================== */
-    /* 1. Surfaces (Vuexy Indigo-Slate Dark Theme) */
-    --bg-body: #25293c; /* Main page background */
-    --bg-sidebar: #2f3349; /* Sidebar & floating topbar surface */
-    --bg-card: #2f3349; /* Card & Table container surface */
-    --bg-row: transparent; /* Table row background */
-    --bg-row-hover: rgba(207, 211, 236, 0.04); /* Subtle row hover tint */
+﻿/*:root {
+
+    --bg-body: #25293c; 
+    --bg-sidebar: #2f3349; 
+    --bg-card: #2f3349;
+    --bg-row: transparent; 
+    --bg-row-hover: rgba(207, 211, 236, 0.04); 
     --bg-table-head: rgba(207, 211, 236, 0.03);
-    /* 2. Borders & Shadows */
-    --border-subtle: #434968; /* Hairline dividers & card borders */
+
+    --border-subtle: #434968; 
     --shadow-card: 0 4px 18px rgba(15, 20, 34, 0.35);
-    /* 3. Text Hierarchy */
-    --text-primary: #cfd3ec; /* Crisp soft-white for headings & primary data */
-    --text-secondary: #a1a6c3; /* Muted slate for nav links & secondary text */
-    --text-muted: #7983bb; /* Uppercase table column headers */
-    /* 4. Brand & Action Accents (Swap #7367f0 for #2563eb anytime for pure blue) */
-    --brand-primary: #7367f0; /* Primary buttons & active highlights */
-    --brand-hover: #685dd8; /* Primary button hover */
-    --brand-subtle: rgba(115, 103, 240, 0.16); /* Soft tint for secondary buttons */
-    /* 5. Danger / Delete Accents */
+
+    --text-primary: #cfd3ec;
+    --text-secondary: #a1a6c3; 
+    --text-muted: #7983bb; 
+
+    --brand-primary: #7367f0; 
+    --brand-hover: #685dd8; 
+    --brand-subtle: rgba(115, 103, 240, 0.16); 
+
     --danger-primary: #ea5455;
     --danger-subtle: rgba(234, 84, 85, 0.16);
     --danger-hover: rgba(234, 84, 85, 0.28);
 }
-
-/* ==========================================================================
-   BASE & RESET
-   ========================================================================== */
 body {
     --bs-body-font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
@@ -65,12 +58,9 @@ img {
     max-width: 100%;
 }
 
-/* ==========================================================================
-   BUTTONS
-   ========================================================================== */
+
 .c-button {
     border: none;
-    /*border-radius: 6px;*/
     font-size: 1rem;
     font-weight: 500;
     background-color: var(--brand-subtle);
@@ -83,12 +73,8 @@ img {
     .c-button:hover {
         background-color: var(--brand-primary);
         color: #ffffff;
-        /*box-shadow: 0 2px 8px rgba(115, 103, 240, 0.4);*/
     }
 
-/* ==========================================================================
-   SIDEBAR
-   ========================================================================== */
 .admin_sidebar {
     overflow-y: auto;
     position: sticky;
@@ -101,7 +87,7 @@ img {
     flex-shrink: 0;
     padding: 1.25rem 1rem;
     border-right: 1px solid var(--border-subtle);
-    /*box-shadow: var(--shadow-card);*/
+
 }
 
     .admin_sidebar hr {
@@ -113,7 +99,7 @@ img {
 .admin_logo {
     font-size: 2rem;
     font-weight: 700;
-    /*letter-spacing: 2.3px;*/
+
     color: var(--text-primary);
     display: flex;
     align-items: center;
@@ -137,7 +123,7 @@ img {
         display: flex;
         align-items: center;
         padding: 0.7rem;
-        /*border-radius: 6px;*/
+
         font-size: 1.2rem;
         font-weight: 500;
         color: var(--text-primary);
@@ -149,13 +135,6 @@ img {
             padding-left: 1.25rem;
         }
 
-        /* Add class="active" to the current page link anytime for the Vuexy glow pill */
-        /*.admin_nav .item a.active {
-            background: linear-gradient(72.47deg, var(--brand-primary) 22.16%, rgba(115, 103, 240, 0.7) 76.47%);
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(115, 103, 240, 0.48);
-        }*/
-
 .admin_logout {
     margin-top: auto;
     padding-top: 1rem;
@@ -163,7 +142,7 @@ img {
 
 .admin_logout_button {
     border: none;
-    /*border-radius: 5px;*/ 
+ 
     font-size: 1rem;
     font-weight: 500;
     background-color: var(--danger-subtle);
@@ -177,12 +156,9 @@ img {
     .admin_logout_button:hover {
         background-color: var(--danger-primary);
         color: #ffffff;
-        /*box-shadow: 0 2px 8px rgba(234, 84, 85, 0.4);*/
+
     }
 
-/* ==========================================================================
-   MAIN CONTENT & FLOATING TOPBAR
-   ========================================================================== */
 .admin_main_content {
     display: flex;
     flex-direction: column;
@@ -195,10 +171,7 @@ img {
         justify-content: space-between;
         align-items: center;
         background-color: var(--bg-sidebar);
-        /*border: 1px solid var(--border-subtle);*/
-        /*border-radius: 8px;*/
-        /*box-shadow: var(--shadow-card);*/
-        /*margin: 1.25rem 2rem 0 2rem;*/
+
         padding: 1rem 1.5rem;
     }
 
@@ -218,14 +191,12 @@ img {
     flex-grow: 1;
 }
 
-/* ==========================================================================
-   VUEXY DATA TABLE CARD (.c-table & .se-card)
-   ========================================================================== */
+
 .c-table {
     background-color: var(--bg-card);
     border-radius: 8px;
     border: 1px solid var(--border-subtle);
-    /*box-shadow: var(--shadow-card);*/
+
     overflow: hidden;
 }
 
@@ -251,7 +222,7 @@ img {
 
     .c-table .header .add-button {
         border: none;
-        /*border-radius: 6px;*/
+      
         font-size: 1rem;
         font-weight: 500;
         background-color: var(--brand-primary);
@@ -263,10 +234,10 @@ img {
 
         .c-table .header button:hover {
             background-color: var(--brand-hover);
-            /*transform: translateY(-1px);*/
+           
         }
 
-    /* Flush padding so table rows span full card width like Vuexy */
+
     .c-table .body {
         padding: 0;
     }
@@ -280,7 +251,7 @@ img {
     color: var(--text-primary);
     border: none;
     border-bottom: 1px solid var(--border-subtle);
-    /*border-radius: 0;*/
+
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr 0.7fr 0.7fr;
     
@@ -320,11 +291,7 @@ img {
 .ve-card {
     grid-template-columns: 1.6fr 1.6fr 0.6fr 0.6fr 0.6fr;
 }
-        /* Keep Edit/Delete buttons right-aligned */
-        /*.se-card .item:nth-child(4),
-        .se-card .item:nth-child(5) {
-            justify-content: flex-end;
-        }*/
+
 
 .table-titles {
     background-color: var(--bg-table-head);
@@ -348,7 +315,7 @@ img {
     border-radius: 6px;
     padding: 0.45rem 0.75rem;
     font-size: 0.92rem;
-    color-scheme: dark; /* Makes the browser clock icon white */
+    color-scheme: dark; 
     transition: all 0.2s ease;
 }
 
@@ -378,14 +345,11 @@ img {
     }
 
 
-/* ==========================================================================
-   ADMIN DASHBOARD (Index.cshtml)
-   ========================================================================== */
 .dash-banner {
     background: linear-gradient(135deg, var(--bg-card) 0%, rgba(115, 103, 240, 0.14) 100%);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
-    /*box-shadow: var(--shadow-card);*/
+
     padding: 1.6rem 1.75rem;
     margin-bottom: 1.5rem;
     display: flex;
@@ -423,7 +387,7 @@ img {
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
-    /*box-shadow: var(--shadow-card);*/
+
     padding: 1.35rem 1.4rem;
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
@@ -464,7 +428,7 @@ img {
         font-weight: 600;
     }
 
-/* Soft Vuexy Status Badges */
+
 .dash-badge {
     font-size: 0.74rem;
     font-weight: 600;
@@ -493,7 +457,6 @@ img {
         color: #ff9f43;
     }
 
-/* 4-column override for dashboard table */
 .se-card.dash-row {
     grid-template-columns: 1.5fr 1.2fr 0.8fr 0.8fr;
 }
@@ -508,9 +471,6 @@ img {
 }
 
 
-/* ==========================================================================
-   CLEAN FORM ROWS (For Create & Edit Pages)
-   ========================================================================== */
 .c-form-row {
     display: grid;
     grid-template-columns: 200px 1fr;
@@ -566,4 +526,4 @@ img {
 
     .c-checkbox-item input[type="checkbox"] {
         accent-color: var(--brand-primary);
-    }
+    }*/

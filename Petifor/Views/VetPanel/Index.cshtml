@@ -1,49 +1,86 @@
 ﻿@model IEnumerable<Petifor.Models.Entities.Appointment>
+@using Petifor.Models.Enums
 @{
     var pending = (List<Petifor.Models.Entities.Appointment>)ViewBag.Pending;
 }
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Welcome, @ViewBag.VetName</div>
-            <a asp-controller="Appointments" asp-action="Index" class="c-button">All my appointments</a>
-        </div>
-        <hr />
-        <div class="body">
-            <h5 class="mb-3">Waiting for your answer (@pending.Count)</h5>
-            @foreach (var a in pending)
-            {
-                <div class="se-card cu-card">
-                    <div class="item">@a.Date.ToString("dd/MM/yyyy")</div>
-                    <div class="item">@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</div>
-                    <div class="item">@a.Pet.Name</div>
-                    <div class="item">@a.Service.Name</div>
-                    <div class="item">@a.Customer.Name</div>
-                    <div class="item"><a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="c-button">Review</a></div>
-                </div>
-            }
-            @if (!pending.Any())
-            {
-                <div class="dash-muted mb-3">No pending requests.</div>
-            }
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Hoş geldiniz, @ViewBag.VetName</h4>
+        <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-primary btn-sm">Tüm Randevularım</a>
+    </div>
 
-            <h5 class="mt-4 mb-3">Today's schedule</h5>
-            @foreach (var a in Model)
-            {
-                <div class="se-card cu-card">
-                    <div class="item">@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</div>
-                    <div class="item">@a.Pet.Name</div>
-                    <div class="item">@a.Service.Name</div>
-                    <div class="item">@a.Customer.Name</div>
-                    <div class="item">@a.Status</div>
-                    <div class="item"><a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="c-button">Open</a></div>
-                </div>
-            }
-            @if (!Model.Any())
-            {
-                <div class="dash-muted">Nothing scheduled for today.</div>
-            }
+    <div class="card mb-4">
+        <div class="card-header"><h5 class="mb-0">Yanıtınızı Bekleyenler (@pending.Count)</h5></div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Saat</th>
+                        <th>Hayvan</th>
+                        <th>Hizmet</th>
+                        <th>Müşteri</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in pending)
+                    {
+                        <tr>
+                            <td>@a.Date.ToString("dd/MM/yyyy")</td>
+                            <td>@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</td>
+                            <td>@a.Pet.Name</td>
+                            <td>@a.Service.Name</td>
+                            <td>@a.Customer.Name</td>
+                            <td class="text-end">
+                                <a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="btn btn-outline-primary btn-sm">İncele</a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!pending.Any())
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-3">Bekleyen talep yok.</td></tr>
+                    }
+                </tbody>
+            </table>
         </div>
     </div>
-</section>
+
+    <div class="card">
+        <div class="card-header"><h5 class="mb-0">Bugünün Programı</h5></div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Saat</th>
+                        <th>Hayvan</th>
+                        <th>Hizmet</th>
+                        <th>Müşteri</th>
+                        <th>Durum</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td>@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</td>
+                            <td>@a.Pet.Name</td>
+                            <td>@a.Service.Name</td>
+                            <td>@a.Customer.Name</td>
+                            <td><span class="badge @a.Status.BadgeClass()">@a.Status.ToTurkish()</span></td>
+                            <td class="text-end">
+                                <a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="btn btn-outline-primary btn-sm">Aç</a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-3">Bugün için planlanmış randevu yok.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

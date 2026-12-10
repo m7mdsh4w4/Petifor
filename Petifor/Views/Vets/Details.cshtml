@@ -1,52 +1,48 @@
 ﻿@model Petifor.Models.Entities.Vet
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Vet Details</div>
-            <div>
-                <a asp-controller="Vets" asp-action="Edit" asp-route-id="@Model.Id" class="c-button">Edit</a>
-                <a asp-controller="Admin" asp-action="Vets" class="c-button ">Back</a>
-            </div>
-        </div>
-        <hr />
-        <div class="body">
-            <div class="c-form-row">
-                <span class="c-form-label">Name</span>
-                <span>@Model.Name</span>
-            </div>
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Veteriner Detayı</h5>
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Vets" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">Düzenle</a>
+                        <a asp-controller="Admin" asp-action="Vets" class="btn btn-outline-secondary btn-sm">Geri</a>
+                    </div>
+                </div>
 
-            <div class="c-form-row">
-                <span class="c-form-label">Email</span>
-                <span>@Model.Email</span>
-            </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Ad Soyad</dt>
+                        <dd class="col-sm-8">@Model.Name</dd>
 
-            <div class="c-form-row">
-                <span class="c-form-label">Specialities</span>
-                <span>@Model.Specialities</span>
-            </div>
+                        <dt class="col-sm-4">E-posta</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
 
-            <div class="c-form-row">
-                <span class="c-form-label">Working Hours</span>
-                <span>@Model.StartingHour.ToString("HH:mm") – @Model.FinishingHour.ToString("HH:mm")</span>
-            </div>
+                        <dt class="col-sm-4">Uzmanlık Alanları</dt>
+                        <dd class="col-sm-8">@Model.Specialities</dd>
 
-            <div class="c-form-row">
-                <span class="c-form-label">Assigned Services</span>
-                <div class="c-checkbox-group">
-                    @if (Model.Services.Any())
-                    {
-                        foreach (var service in Model.Services)
-                        {
-                            <span class="dash-badge purple">@service.Name</span>
-                        }
-                    }
-                    else
-                    {
-                        <span class="dash-muted">No services assigned</span>
-                    }
+                        <dt class="col-sm-4">Çalışma Saatleri</dt>
+                        <dd class="col-sm-8">@Model.StartingHour.ToString("HH:mm") – @Model.FinishingHour.ToString("HH:mm")</dd>
+
+                        <dt class="col-sm-4">Verdiği Hizmetler</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Services.Any())
+                            {
+                                foreach (var service in Model.Services)
+                                {
+                                    <span class="badge text-bg-primary me-1">@service.Name</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">Atanmış hizmet yok</span>
+                            }
+                        </dd>
+                    </dl>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>

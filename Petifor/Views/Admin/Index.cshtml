@@ -1,90 +1,96 @@
-﻿<section class="container">
-    <!-- Welcome Banner -->
-    <div class="dash-banner">
-        <div>
-            <h2 class="dash-banner-title">Welcome back, Admin</h2>
-            <p class="dash-banner-sub">Here is what’s happening across Petifor clinic operations today.</p>
-        </div>
-        <div class="dash-banner-actions">
-            <a asp-controller="Services" asp-action="Create" class="c-button">+ New Service</a>
-            <a asp-controller="Admin" asp-action="Appointments" class="c-button">View Schedule</a>
-        </div>
-    </div>
+﻿@model IEnumerable<Petifor.Models.Entities.Appointment>
+@using Petifor.Models.Enums
 
-    <!-- 4 KPI Stat Cards -->
-    <div class="dash-stats-grid">
-        <div class="dash-stat-card">
-            <div class="dash-stat-top">
-                <span class="dash-stat-label">Total Customers</span>
-                <span class="dash-badge purple">Active</span>
+<div class="container my-4">
+
+    <!-- Karşılama -->
+    <div class="card mb-4">
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="h4 mb-1">Tekrar hoş geldiniz, Admin</h2>
+                <p class="text-muted mb-0">Bugün Petifor kliniğinde olan biteni burada görebilirsiniz.</p>
             </div>
-            <div class="dash-stat-value">148</div>
-            <div class="dash-stat-foot"><span class="up">+12%</span> from last month</div>
-        </div>
-
-        <div class="dash-stat-card">
-            <div class="dash-stat-top">
-                <span class="dash-stat-label">Registered Pets</span>
-                <span class="dash-badge cyan">Records</span>
-            </div>
-            <div class="dash-stat-value">234</div>
-            <div class="dash-stat-foot"><span class="up">+18</span> added this week</div>
-        </div>
-
-        <div class="dash-stat-card">
-            <div class="dash-stat-top">
-                <span class="dash-stat-label">Active Vets</span>
-                <span class="dash-badge green">On Duty</span>
-            </div>
-            <div class="dash-stat-value">6</div>
-            <div class="dash-stat-foot">09:00 – 18:00 shift</div>
-        </div>
-
-        <div class="dash-stat-card">
-            <div class="dash-stat-top">
-                <span class="dash-stat-label">Today's Appointments</span>
-                <span class="dash-badge orange">Today</span>
-            </div>
-            <div class="dash-stat-value">19</div>
-            <div class="dash-stat-foot">4 pending check-ins</div>
-        </div>
-    </div>
-
-    <!-- Quick Overview Table -->
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Today's Appointments</div>
-            <a asp-controller="Admin" asp-action="Appointments" class="c-button">See All</a>
-        </div>
-        <hr />
-        <div class="body">
-            <div class="se-card dash-row table-titles">
-                <div class="item">Pet &amp; Owner</div>
-                <div class="item">Service</div>
-                <div class="item">Time</div>
-                <div class="item">Status</div>
-            </div>
-
-            <div class="se-card dash-row">
-                <div class="item"><strong>Doggy</strong> <span class="dash-muted">&nbsp;• JOJO</span></div>
-                <div class="item">Muayene</div>
-                <div class="item">10:30</div>
-                <div class="item"><span class="dash-badge green">Confirmed</span></div>
-            </div>
-
-            <div class="se-card dash-row">
-                <div class="item"><strong>Mırmır</strong> <span class="dash-muted">&nbsp;• Ayşe K.</span></div>
-                <div class="item">Aşı Uygulaması</div>
-                <div class="item">13:00</div>
-                <div class="item"><span class="dash-badge orange">Pending</span></div>
-            </div>
-
-            <div class="se-card dash-row">
-                <div class="item"><strong>Max</strong> <span class="dash-muted">&nbsp;• Mert Y.</span></div>
-                <div class="item">Diş Bakımı</div>
-                <div class="item">15:15</div>
-                <div class="item"><span class="dash-badge purple">Completed</span></div>
+            <div class="d-flex gap-2">
+                <a asp-controller="Services" asp-action="Create" class="btn btn-primary">+ Yeni Hizmet</a>
+                <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-primary">Tüm Randevular</a>
             </div>
         </div>
     </div>
-</section>
+
+    <!-- Özet kartları -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Toplam Müşteri</div>
+                    <div class="display-6 fw-semibold">@ViewBag.CustomerCount</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Kayıtlı Evcil Hayvan</div>
+                    <div class="display-6 fw-semibold">@ViewBag.PetCount</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Veteriner Hekim</div>
+                    <div class="display-6 fw-semibold">@ViewBag.VetCount</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Bugünkü Randevu</div>
+                    <div class="display-6 fw-semibold">@Model.Count()</div>
+                    <div class="small text-muted">@ViewBag.PendingCount onay bekleyen</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bugünkü randevular -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Bugünkü Randevular</h5>
+            <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-primary btn-sm">Tümünü Gör</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Evcil Hayvan ve Sahibi</th>
+                        <th>Hizmet</th>
+                        <th>Veteriner</th>
+                        <th>Saat</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td><strong>@a.Pet.Name</strong> <span class="text-muted">• @a.Customer.Name</span></td>
+                            <td>@a.Service.Name</td>
+                            <td>@a.Vet.Name</td>
+                            <td>@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</td>
+                            <td><span class="badge @a.Status.BadgeClass()">@a.Status.ToTurkish()</span></td>
+                        </tr>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-3">Bugün için randevu yok.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

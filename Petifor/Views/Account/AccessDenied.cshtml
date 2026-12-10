@@ -1,3 +1,17 @@
-﻿<h1> NO PERMISSION SORRY</h1>
+﻿@{
+    ViewData["Title"] = "Erişim Engellendi";
+}
 
-<a class="nav-link fw-bold text-danger m-3" asp-area="" asp-controller="Home" asp-action="Index">Petifor</a>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="card border-danger text-center shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h3 text-danger mb-3">Erişim Engellendi</h1>
+                    <p class="text-muted mb-4">Bu sayfayı görüntülemek için yetkiniz yok.</p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Ana Sayfaya Dön</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

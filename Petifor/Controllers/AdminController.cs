@@ -19,9 +19,28 @@ namespace Petifor.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
+            ViewBag.CustomerCount = await _context.Customers.CountAsync();
+            ViewBag.PetCount = await _context.Pets.CountAsync();
+            ViewBag.VetCount = await _context.Vets.CountAsync();
+            ViewBag.PendingCount = await _context.Appointments
+                .CountAsync(a => a.Status == AppointmentStatus.Pending);
+
+            var todays = await _context.Appointments
+                .Include(a => a.Pet)
+                .Include(a => a.Customer)
+                .Include(a => a.Service)
+                .Include(a => a.Vet)
+                .Where(a => a.Date == today &&
+                            a.Status != AppointmentStatus.Rejected &&
+                            a.Status != AppointmentStatus.Cancelled)
+                .OrderBy(a => a.StartingHour)
+                .ToListAsync();
+
+            return View(todays);
         }
         //-------------------------------------------------------------------------------------------------------------------------
         public async Task<IActionResult> Services()
@@ -63,7 +82,7 @@ namespace Petifor.Controllers
 
             if (finishingHour <= startingHour)
             {
-                TempData["Error"] = "Closing time must be after opening time.";
+                TempData["Error"] = "Kapanış saati açılış saatinden sonra olmalıdır.";
                 return RedirectToAction(nameof(Clinic));
             }
 
@@ -73,7 +92,7 @@ namespace Petifor.Controllers
 
             if (conflict)
             {
-                TempData["Error"] = "Can't change the hours: pending or active appointments fall outside them.";
+                TempData["Error"] = "Saatler değiştirilemez: bekleyen veya onaylı randevular bu saatlerin dışında kalıyor.";
                 return RedirectToAction(nameof(Clinic));
             }
 

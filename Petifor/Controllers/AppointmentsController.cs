@@ -33,7 +33,7 @@ namespace Petifor.Controllers
 
         // ---------- INDEX: each role sees its own slice ----------
         [HttpGet]
-        public async Task<IActionResult> Index(AppointmentStatus? status)
+        public async Task<IActionResult> Index(AppointmentStatus? status, string? customerId)
         {
             var uid = CurrentUserId;
 
@@ -50,6 +50,10 @@ namespace Petifor.Controllers
                     ? query.Where(a => a.Vet.Id == uid)         // vet: assigned to me
                     : query.Where(a => a.Customer.Id == uid);   // customer: mine
             }
+
+            // admin only: filter by one customer (from the Customers page)
+            if (IsAdmin && !string.IsNullOrEmpty(customerId))
+                query = query.Where(a => a.Customer.Id == customerId);
 
             if (status != null)
                 query = query.Where(a => a.Status == status);
@@ -76,13 +80,14 @@ namespace Petifor.Controllers
         // ---------- CREATE (customers only) ----------
         [HttpGet]
         [Authorize(Roles = "Customer")]
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(int? serviceId)
         {
             await LoadListsAsync();
             return View(new BookAppointmentViewModel
             {
                 Date = DateOnly.FromDateTime(DateTime.Today),
-                StartTime = new TimeOnly(9, 0)
+                StartTime = new TimeOnly(9, 0),
+                ServiceId = serviceId ?? 0
             });
         }
 

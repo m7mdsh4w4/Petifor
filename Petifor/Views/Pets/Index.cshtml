@@ -3,57 +3,55 @@
     var owner = ViewBag.Owner as Petifor.Models.Entities.Customer;
     var isAdmin = User.IsInRole("Admin");
 }
-<style>
-    main {
-        background-color: #fed3c3;
-    }
-</style>
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">@(isAdmin ? $"Pets of {owner?.Name}" : "My Pets")</div>
-            <div>
+<div class="container my-4">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">@(isAdmin ? $"{owner?.Name} - Evcil Hayvanlar" : "Evcil Hayvanlarım")</h5>
+            <div class="d-flex gap-2">
                 @if (isAdmin)
                 {
-                    <a asp-controller="Admin" asp-action="Customers" class="c-button ">Back</a>
+                    <a asp-controller="Admin" asp-action="Customers" class="btn btn-outline-secondary btn-sm">Geri</a>
                 }
-                <a asp-action="Create" asp-route-customerId="@(isAdmin ? owner?.Id : null)" class="add-button">Add a Pet +</a>
+                <a asp-action="Create" asp-route-customerId="@(isAdmin ? owner?.Id : null)" class="btn btn-primary btn-sm">Evcil Hayvan Ekle +</a>
             </div>
         </div>
-        <hr />
-        <div class="body">
-            <div class="se-card cu-card table-titles">
-                <div class="item">Name</div>
-                <div class="item">Type</div>
-                <div class="item">Breed</div>
-                <div class="item" style="visibility:hidden">Details</div>
-                <div class="item" style="visibility:hidden">Edit</div>
-                <div class="item" style="visibility:hidden">Delete</div>
-            </div>
 
-            @foreach (var pet in Model)
-            {
-                <div class="se-card cu-card">
-                    <div class="item">@pet.Name</div>
-                    <div class="item">@pet.Type</div>
-                    <div class="item">@pet.Breed</div>
-                    <div class="item">
-                        <a asp-action="Details" asp-route-id="@pet.PetId" class="c-button">Details</a>
-                    </div>
-                    <div class="item">
-                        <a asp-action="Edit" asp-route-id="@pet.PetId" class="c-button">Edit</a>
-                    </div>
-                    <div class="item">
-                        <a asp-action="Delete" asp-route-id="@pet.PetId" class="c-button">Delete</a>
-                    </div>
-                </div>
-            }
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Ad</th>
+                        <th>Tür</th>
+                        <th>Irk</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var pet in Model)
+                    {
+                        <tr>
+                            <td>@pet.Name</td>
+                            <td>@pet.Type</td>
+                            <td>@pet.Breed</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a asp-action="Details" asp-route-id="@pet.PetId" class="btn btn-outline-secondary btn-sm">Detay</a>
+                                    <a asp-action="Edit" asp-route-id="@pet.PetId" class="btn btn-outline-primary btn-sm">Düzenle</a>
+                                    <a asp-action="Delete" asp-route-id="@pet.PetId" class="btn btn-outline-danger btn-sm">Sil</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
 
-            @if (!Model.Any())
-            {
-                <div class="dash-muted px-4 py-3">No pets yet.</div>
-            }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">Henüz evcil hayvan yok.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
     </div>
-</section>
+</div>

@@ -1,36 +1,36 @@
 ﻿@model Petifor.ViewModels.VaccineRecordViewModel
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Edit Vaccine Record</div>
-        </div>
-        <hr />
-        <div class="body">
-            <form asp-controller="VaccineRecords" asp-action="Edit" method="post">
-                <div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
-                <input type="hidden" asp-for="VaccineRecordId" />
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-header"><h5 class="mb-0">Aşı Kaydını Düzenle</h5></div>
+                <div class="card-body">
+                    <form asp-controller="VaccineRecords" asp-action="Edit" method="post">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="VaccineRecordId" />
+                        <input type="hidden" asp-for="PetId" />
 
-                <div class="c-form-row">
-                    <label asp-for="Name" class="c-form-label">Vaccine</label>
-                    <input asp-for="Name" class="c-input" maxlength="100" placeholder="e.g. Rabies" required />
-                </div>
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Aşı Adı</label>
+                            <input asp-for="Name" class="form-control" maxlength="100" required />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="DateGiven" class="form-label">Uygulama Tarihi</label>
+                            <input asp-for="DateGiven" type="date" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="NextDoseDate" class="form-label">Sonraki Doz (isteğe bağlı)</label>
+                            <input asp-for="NextDoseDate" type="date" class="form-control" />
+                        </div>
 
-                <div class="c-form-row">
-                    <label asp-for="DateGiven" class="c-form-label">Date given</label>
-                    <input asp-for="DateGiven" type="date" class="c-input" required />
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Index" asp-route-petId="@Model.PetId" class="btn btn-outline-secondary">Vazgeç</a>
+                            <button type="submit" class="btn btn-primary">Kaydet</button>
+                        </div>
+                    </form>
                 </div>
-
-                <div class="c-form-row">
-                    <label asp-for="NextDoseDate" class="c-form-label">Next dose (optional)</label>
-                    <input asp-for="NextDoseDate" type="date" class="c-input" />
-                </div>
-
-                <div class="c-form-actions">
-                    <a asp-action="Index" asp-route-petId="@Model.PetId" class="c-button">Cancel</a>
-                    <button type="submit" class="c-button">Apply</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
-</section>
+</div>

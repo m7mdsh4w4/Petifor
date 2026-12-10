@@ -6,104 +6,106 @@
     var isEdit = Model.AppointmentId != 0;
 }
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">@(isEdit ? "Edit Appointment" : "Book an Appointment")</div>
-        </div>
-        <hr />
-        <div class="body">
-            @if (!pets.Any())
-            {
-                <div class="c-form-row">
-                    <span>You need a pet first.</span>
-                    <a asp-controller="Pets" asp-action="Create" class="c-button">Add a pet</a>
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">@(isEdit ? "Randevuyu Düzenle" : "Randevu Al")</h5>
                 </div>
-            }
-            else
-            {
-                <form asp-controller="Appointments" asp-action="@(isEdit ? "Edit" : "Create")" method="post">
-                    <div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
-                    <input type="hidden" asp-for="AppointmentId" />
-
-                    @if (isEdit)
+                <div class="card-body">
+                    @if (!pets.Any())
                     {
-                        <div class="dash-muted px-4 pt-2">Saving changes sends the appointment back to the vet for approval.</div>
+                        <p>Önce bir evcil hayvan eklemelisiniz.</p>
+                        <a asp-controller="Pets" asp-action="Create" class="btn btn-primary">Evcil Hayvan Ekle</a>
                     }
+                    else
+                    {
+                        <form asp-controller="Appointments" asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+                            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                            <input type="hidden" asp-for="AppointmentId" />
 
-                    <div class="c-form-row">
-                        <label asp-for="PetId" class="c-form-label">Pet</label>
-                        <select asp-for="PetId" class="c-input">
-                            <option value="0">-- choose a pet --</option>
-                            @foreach (var p in pets)
+                            @if (isEdit)
                             {
-                                <option value="@p.PetId">@p.Name (@p.Type)</option>
+                                <div class="alert alert-info">Değişiklikleri kaydetmek randevuyu tekrar veteriner onayına gönderir.</div>
                             }
-                        </select>
-                    </div>
 
-                    <div class="c-form-row">
-                        <label asp-for="ServiceId" class="c-form-label">Service</label>
-                        <select asp-for="ServiceId" class="c-input">
-                            <option value="0">-- choose a service --</option>
-                            @foreach (var s in services)
-                            {
-                                <option value="@s.ServiceId">@s.Name (@s.Duration h, @s.Price ₺)</option>
-                            }
-                        </select>
-                    </div>
+                            <div class="mb-3">
+                                <label asp-for="PetId" class="form-label">Hayvan</label>
+                                <select asp-for="PetId" class="form-select">
+                                    <option value="0">-- hayvan seçin --</option>
+                                    @foreach (var p in pets)
+                                    {
+                                        <option value="@p.PetId">@p.Name (@p.Type)</option>
+                                    }
+                                </select>
+                            </div>
 
-                    <div class="c-form-row">
-                        <label asp-for="VetId" class="c-form-label">Vet</label>
-                        <select asp-for="VetId" class="c-input">
-                            <option value="">-- choose a vet --</option>
-                            @foreach (var v in vets)
-                            {
-                                <option value="@v.Id" data-services="@string.Join(",", v.Services.Select(s => s.ServiceId))">
-                                    @v.Name (@v.StartingHour.ToString("HH:mm") - @v.FinishingHour.ToString("HH:mm"))
-                                </option>
-                            }
-                        </select>
-                    </div>
+                            <div class="mb-3">
+                                <label asp-for="ServiceId" class="form-label">Hizmet</label>
+                                <select asp-for="ServiceId" class="form-select">
+                                    <option value="0">-- hizmet seçin --</option>
+                                    @foreach (var s in services)
+                                    {
+                                        <option value="@s.ServiceId">@s.Name (@s.Duration saat, @s.Price ₺)</option>
+                                    }
+                                </select>
+                            </div>
 
-                    <div class="c-form-row">
-                        <label asp-for="Date" class="c-form-label">Date</label>
-                        <input asp-for="Date" type="date" class="c-input" required />
-                    </div>
+                            <div class="mb-3">
+                                <label asp-for="VetId" class="form-label">Veteriner</label>
+                                <select asp-for="VetId" class="form-select">
+                                    <option value="">-- veteriner seçin --</option>
+                                    @foreach (var v in vets)
+                                    {
+                                        <option value="@v.Id" data-services="@string.Join(",", v.Services.Select(s => s.ServiceId))">
+                                            @v.Name (@v.StartingHour.ToString("HH:mm") - @v.FinishingHour.ToString("HH:mm"))
+                                        </option>
+                                    }
+                                </select>
+                            </div>
 
-                    <div class="c-form-row">
-                        <label asp-for="StartTime" class="c-form-label">Start time</label>
-                        <input asp-for="StartTime" type="time" class="c-input" required />
-                    </div>
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <label asp-for="Date" class="form-label">Tarih</label>
+                                    <input asp-for="Date" type="date" class="form-control" required />
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <label asp-for="StartTime" class="form-label">Başlangıç Saati</label>
+                                    <input asp-for="StartTime" type="time" class="form-control" required />
+                                </div>
+                            </div>
 
-                    <div class="c-form-row">
-                        <label asp-for="Reason" class="c-form-label">Reason</label>
-                        <textarea asp-for="Reason" class="c-input" rows="3" maxlength="500" required></textarea>
-                    </div>
+                            <div class="mb-3">
+                                <label asp-for="Reason" class="form-label">Sebep</label>
+                                <textarea asp-for="Reason" class="form-control" rows="3" maxlength="500" required></textarea>
+                            </div>
 
-                    <div class="c-form-actions">
-                        @if (isEdit)
-                        {
-                            <a asp-action="Details" asp-route-id="@Model.AppointmentId" class="c-button">Cancel</a>
-                        }
-                        else
-                        {
-                            <a asp-action="Index" class="c-button">Cancel</a>
-                        }
-                        <button type="submit" class="c-button">@(isEdit ? "Save changes" : "Book")</button>
-                    </div>
-                </form>
-            }
+                            <div class="d-flex justify-content-end gap-2">
+                                @if (isEdit)
+                                {
+                                    <a asp-action="Details" asp-route-id="@Model.AppointmentId" class="btn btn-outline-secondary">Vazgeç</a>
+                                }
+                                else
+                                {
+                                    <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+                                }
+                                <button type="submit" class="btn btn-primary">@(isEdit ? "Kaydet" : "Randevu Al")</button>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
         </div>
     </div>
-</section>
+</div>
 
 @section Scripts {
     <script>
         const service = document.getElementById("ServiceId");
         const vet = document.getElementById("VetId");
 
-        // show only the vets who offer the chosen service
+        // sadece seçilen hizmeti veren veterinerleri göster
         function filterVets() {
             let selectedStillValid = false;
             [...vet.options].forEach(o => {

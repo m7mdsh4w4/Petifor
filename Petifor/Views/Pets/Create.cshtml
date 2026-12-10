@@ -1,50 +1,45 @@
 ﻿@model Petifor.ViewModels.PetViewModel
-<style>
-    main {
-        background-color:#fed3c3;
-    }
-</style>
-<section class="container" >
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Add a Pet</div>
-        </div>
-        <hr />
-        <div class="body">
-            <form asp-controller="Pets" asp-action="Create" method="post">
-                <div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
-                <input type="hidden" asp-for="CustomerId" />
 
-                <div class="c-form-row">
-                    <label asp-for="Name" class="c-form-label">Name</label>
-                    <input asp-for="Name" class="c-input" maxlength="50" required />
-                </div>
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-header"><h5 class="mb-0">Evcil Hayvan Ekle</h5></div>
+                <div class="card-body">
+                    <form asp-controller="Pets" asp-action="Create" method="post">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="CustomerId" />
 
-                <div class="c-form-row">
-                    <label asp-for="Type" class="c-form-label">Type</label>
-                    <input asp-for="Type" class="c-input" placeholder="e.g. Dog, Cat" maxlength="50" required />
-                </div>
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Ad</label>
+                            <input asp-for="Name" class="form-control" maxlength="50" required />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Type" class="form-label">Tür</label>
+                            <input asp-for="Type" class="form-control" placeholder="örn. Köpek, Kedi" maxlength="50" required />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Breed" class="form-label">Irk</label>
+                            <input asp-for="Breed" class="form-control" maxlength="50" required />
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <label asp-for="BirthDate" class="form-label">Doğum Tarihi</label>
+                                <input asp-for="BirthDate" type="date" class="form-control" required />
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label asp-for="Weight" class="form-label">Kilo (kg)</label>
+                                <input asp-for="Weight" type="number" step="any" min="0.1" max="500" class="form-control" required />
+                            </div>
+                        </div>
 
-                <div class="c-form-row">
-                    <label asp-for="Breed" class="c-form-label">Breed</label>
-                    <input asp-for="Breed" class="c-input" maxlength="50" required />
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="btn btn-outline-secondary">Vazgeç</a>
+                            <button type="submit" class="btn btn-primary">Ekle</button>
+                        </div>
+                    </form>
                 </div>
-
-                <div class="c-form-row">
-                    <label asp-for="BirthDate" class="c-form-label">Birth Date</label>
-                    <input asp-for="BirthDate" type="date" class="c-input" required />
-                </div>
-
-                <div class="c-form-row">
-                    <label asp-for="Weight" class="c-form-label">Weight (kg)</label>
-                    <input asp-for="Weight" type="number" step="any" min="0.1" max="500" class="c-input" required />
-                </div>
-
-                <div class="c-form-actions">
-                    <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="c-button">Cancel</a>
-                    <button type="submit" class="c-button">Add Pet</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
-</section>
+</div>

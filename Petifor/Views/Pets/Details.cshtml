@@ -1,70 +1,59 @@
 ﻿@model Petifor.Models.Entities.Pet
-<style>
-    main {
-        background-color: #fed3c3;
-    }
-</style>
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Pet Details</div>
-            <div>
-                <a asp-action="Edit" asp-route-id="@Model.PetId" class="c-button">Edit</a>
-                <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="c-button">Back</a>
+
+<div class="container my-4">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Evcil Hayvan Detayı</h5>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.PetId" class="btn btn-outline-primary btn-sm">Düzenle</a>
                 @if (User.IsInRole("Admin"))
                 {
-                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.PetId" class="c-button">Vaccines</a>
+                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.PetId" class="btn btn-outline-secondary btn-sm">Aşılar</a>
                 }
+                <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="btn btn-outline-secondary btn-sm">Geri</a>
             </div>
         </div>
-        <hr />
-        <div class="body">
-            <div class="c-form-row">
-                <span class="c-form-label">Owner</span>
-                <span>@Model.Customer.Name</span>
-            </div>
-            <div class="c-form-row">
-                <span class="c-form-label">Name</span>
-                <span>@Model.Name</span>
-            </div>
-            <div class="c-form-row">
-                <span class="c-form-label">Type</span>
-                <span>@Model.Type</span>
-            </div>
-            <div class="c-form-row">
-                <span class="c-form-label">Breed</span>
-                <span>@Model.Breed</span>
-            </div>
-            <div class="c-form-row">
-                <span class="c-form-label">Birth Date</span>
-                <span>@Model.BirthDate.ToString("dd/MM/yyyy")</span>
-            </div>
-            <div class="c-form-row">
-                <span class="c-form-label">Weight</span>
-                <span>@Model.Weight kg</span>
-            </div>
+
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Sahibi</dt>
+                <dd class="col-sm-9">@Model.Customer.Name</dd>
+
+                <dt class="col-sm-3">Ad</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Tür</dt>
+                <dd class="col-sm-9">@Model.Type</dd>
+
+                <dt class="col-sm-3">Irk</dt>
+                <dd class="col-sm-9">@Model.Breed</dd>
+
+                <dt class="col-sm-3">Doğum Tarihi</dt>
+                <dd class="col-sm-9">@Model.BirthDate.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-3">Kilo</dt>
+                <dd class="col-sm-9">@Model.Weight kg</dd>
+            </dl>
 
             <hr />
-            <div class="c-form-row">
-                <span class="c-form-label">Vaccine Records</span>
-                <div>
-                    @if (Model.Vaccines.Any())
+            <h6>Aşı Kayıtları</h6>
+            @if (Model.Vaccines.Any())
+            {
+                <ul class="list-group">
+                    @foreach (var v in Model.Vaccines.OrderByDescending(v => v.DateGiven))
                     {
-                        foreach (var v in Model.Vaccines.OrderByDescending(v => v.DateGiven))
-                        {
-                            <div>
-                                <strong>@v.Name</strong>:
-                                given @v.DateGiven.ToString("dd/MM/yyyy"),
-                                next dose @(v.NextDoseDate?.ToString("dd/MM/yyyy") ?? "-")
-                            </div>
-                        }
+                        <li class="list-group-item">
+                            <strong>@v.Name</strong> -
+                            uygulama: @v.DateGiven.ToString("dd/MM/yyyy"),
+                            sonraki doz: @(v.NextDoseDate?.ToString("dd/MM/yyyy") ?? "-")
+                        </li>
                     }
-                    else
-                    {
-                        <span class="dash-muted">No vaccine records</span>
-                    }
-                </div>
-            </div>
+                </ul>
+            }
+            else
+            {
+                <p class="text-muted mb-0">Aşı kaydı yok.</p>
+            }
         </div>
     </div>
-</section>
+</div>

@@ -3,67 +3,73 @@
     var today = DateOnly.FromDateTime(DateTime.Today);
 }
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Vaccines of @Model.Name (owner: @Model.Customer.Name)</div>
-            <div>
+<div class="container my-4">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">@Model.Name - Aşı Kayıtları <small class="text-muted">(sahibi: @Model.Customer.Name)</small></h5>
+            <div class="d-flex gap-2">
                 @if (User.IsInRole("Admin"))
                 {
-                    <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="c-button">Back</a>
+                    <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="btn btn-outline-secondary btn-sm">Geri</a>
                 }
                 else
                 {
-                    <a asp-controller="Appointments" asp-action="Index" class="c-button">Back</a>
+                    <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-secondary btn-sm">Geri</a>
                 }
-                <a asp-action="Create" asp-route-petId="@Model.PetId" class="add-button">Add Vaccine +</a>
+                <a asp-action="Create" asp-route-petId="@Model.PetId" class="btn btn-primary btn-sm">Aşı Ekle +</a>
             </div>
         </div>
-        <hr />
-        <div class="body">
-            <div class="se-card cu-card table-titles">
-                <div class="item">Vaccine</div>
-                <div class="item">Given</div>
-                <div class="item">Next dose</div>
-                <div class="item" style="visibility:hidden">Edit</div>
-                <div class="item" style="visibility:hidden">Delete</div>
-            </div>
 
-            @foreach (var v in Model.Vaccines.OrderByDescending(v => v.DateGiven))
-            {
-                <div class="se-card cu-card">
-                    <div class="item">@v.Name</div>
-                    <div class="item">@v.DateGiven.ToString("dd/MM/yyyy")</div>
-                    <div class="item">
-                        @if (v.NextDoseDate == null)
-                        {
-                            <span>-</span>
-                        }
-                        else
-                        {
-                            @v.NextDoseDate.Value.ToString("dd/MM/yyyy")
-                            if (v.NextDoseDate < today)
-                            {
-                                <span class="dash-badge">overdue</span>
-                            }
-                        }
-                    </div>
-                    <div class="item">
-                        <a asp-action="Edit" asp-route-id="@v.VaccineRecordId" class="c-button">Edit</a>
-                    </div>
-                    <div class="item">
-                        <form asp-action="Delete" asp-route-id="@v.VaccineRecordId" method="post"
-                              onsubmit="return confirm('Delete this vaccine record?');">
-                            <button type="submit" class="c-button">Delete</button>
-                        </form>
-                    </div>
-                </div>
-            }
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Aşı</th>
+                        <th>Uygulama Tarihi</th>
+                        <th>Sonraki Doz</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in Model.Vaccines.OrderByDescending(v => v.DateGiven))
+                    {
+                        <tr>
+                            <td>@v.Name</td>
+                            <td>@v.DateGiven.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (v.NextDoseDate == null)
+                                {
+                                    <span>-</span>
+                                }
+                                else
+                                {
+                                    @v.NextDoseDate.Value.ToString("dd/MM/yyyy")
+                                    if (v.NextDoseDate < today)
+                                    {
+                                        <span class="badge text-bg-danger ms-1">gecikmiş</span>
+                                    }
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a asp-action="Edit" asp-route-id="@v.VaccineRecordId" class="btn btn-outline-primary btn-sm">Düzenle</a>
+                                    <form asp-action="Delete" asp-route-id="@v.VaccineRecordId" method="post"
+                                          onsubmit="return confirm('Bu aşı kaydı silinsin mi?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Sil</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
 
-            @if (!Model.Vaccines.Any())
-            {
-                <div class="dash-muted px-4 py-3">No vaccine records yet.</div>
-            }
+                    @if (!Model.Vaccines.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">Henüz aşı kaydı yok.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
     </div>
-</section>
+</div>

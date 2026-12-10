@@ -1,4 +1,4 @@
-﻿/* ---------- card container ---------- */
+﻿/* ---------- card container ---------- 
 .c-table {
     max-width: 1000px;
     margin: 2rem auto;
@@ -31,10 +31,10 @@
         padding: 1rem 1.5rem 1.5rem;
     }
 
-    /* ---------- list rows ---------- */
+     ---------- list rows ---------- 
     .c-table .se-card {
         display: grid;
-        grid-auto-flow: column; /* one column per child, any count */
+        grid-auto-flow: column;  one column per child, any count 
         grid-auto-columns: 1fr;
         align-items: center;
         gap: 0.75rem;
@@ -56,7 +56,7 @@
             overflow-wrap: anywhere;
         }
 
-/* ---------- buttons ---------- */
+ ---------- buttons ---------- 
 .c-button,
 .add-button {
     display: inline-block;
@@ -90,7 +90,7 @@
         background-color: #b52b27 !important;
     }
 
-/* ---------- forms ---------- */
+ ---------- forms ---------- 
 .c-form-row {
     display: flex;
     align-items: center;
@@ -126,7 +126,7 @@
     padding-top: 1rem;
 }
 
-/* ---------- small helpers ---------- */
+ ---------- small helpers ---------- 
 .dash-muted {
     opacity: 0.6;
 }
@@ -141,7 +141,7 @@
     font-size: 0.75rem;
 }
 
-/* ---------- phones ---------- */
+ ---------- phones ---------- 
 @media (max-width: 700px) {
     .c-table {
         margin: 1rem;
@@ -166,3 +166,4 @@
         grid-auto-flow: row;
     }
 }
+*/

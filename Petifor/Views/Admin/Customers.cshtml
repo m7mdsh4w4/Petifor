@@ -1,43 +1,47 @@
 ﻿@model IEnumerable<Petifor.Models.Entities.Customer>
 
-<section class="container">
-    <div class="c-table">
-        <div class="header">
-            <div class="title">Customers</div>
-            <a asp-controller="Customers" asp-action="Create" class="add-button">Add a Customer +</a>
+<div class="container my-4">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Müşteriler</h5>
+            <a asp-controller="Customers" asp-action="Create" class="btn btn-primary btn-sm">Müşteri Ekle +</a>
         </div>
-        <hr />
-        <div class="body">
-            <div class="se-card cu-card table-titles">
-                <div class="item">Name</div>
-                <div class="item" style="visibility:hidden">Appointments</div>
-                <div class="item" style="visibility:hidden">Pets</div>
-                <div class="item" style="visibility:hidden">Details</div>
-                <div class="item" style="visibility:hidden">Edit</div>
-                <div class="item" style="visibility:hidden">Delete</div>
-            </div>
 
-            @foreach (var customer in Model)
-            {
-                <div class="se-card cu-card">
-                    <div class="item">@customer.Name</div>
-                    <div class="item">
-                        <a asp-controller="Appointments" asp-action="Index" asp-route-customerId="@customer.Id" class="c-button">Appointments</a>
-                    </div>  
-                    <div class="item">
-                        <a asp-controller="Pets" asp-action="Index" asp-route-customerId="@customer.Id" class="c-button">Pets</a>
-                    </div>
-                    <div class="item">
-                        <a asp-controller="Customers" asp-action="Details" asp-route-id="@customer.Id" class="c-button">Details</a>
-                    </div>
-                    <div class="item">
-                        <a asp-controller="Customers" asp-action="Edit" asp-route-id="@customer.Id" class="c-button">Edit</a>
-                    </div>
-                    <div class="item">
-                        <a asp-controller="Customers" asp-action="Delete" asp-route-id="@customer.Id" class="c-button">Delete</a>
-                    </div>
-                </div>
-            }
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>E-posta</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td>@customer.Name</td>
+                            <td>@customer.Email</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a asp-controller="Appointments" asp-action="Index" asp-route-customerId="@customer.Id" class="btn btn-outline-secondary btn-sm">Randevular</a>
+                                    <a asp-controller="Pets" asp-action="Index" asp-route-customerId="@customer.Id" class="btn btn-outline-secondary btn-sm">Evcil Hayvanlar</a>
+                                    <a asp-controller="Customers" asp-action="Details" asp-route-id="@customer.Id" class="btn btn-outline-primary btn-sm">Detay</a>
+                                    <a asp-controller="Customers" asp-action="Edit" asp-route-id="@customer.Id" class="btn btn-outline-primary btn-sm">Düzenle</a>
+                                    <a asp-controller="Customers" asp-action="Delete" asp-route-id="@customer.Id" class="btn btn-outline-danger btn-sm">Sil</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-3">Henüz müşteri yok.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
     </div>
-</section>
+</div>

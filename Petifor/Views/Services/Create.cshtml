@@ -1,50 +1,41 @@
 ﻿@model Petifor.Models.Entities.Service
 
-<section class="container">
-	<div class="c-table">
-		<div class="header">
-			<div class="title">Create a Service</div>
-			<a asp-controller="Admin" asp-action="Services" class="add-button">Go back &lt; </a>
-		</div>
-		<hr />
-		<div class="body">
-			<div class="se-card table-titles">
-				<div class="item">
-					Service Name
-				</div>
-				<div class="item">
-					Duration
-				</div>
-				<div class="item">
-					Price
-				</div>
-				<div class="item" style="visibility:hidden">
-					Duration
-				</div>
-				<div class="item" style="visibility:hidden">
-					Duration
-				</div>
-			</div>
-			<form asp-controller="Services" asp-action="Create" method="post">
-				<div asp-validation-summary="All" class="text-danger px-4 pt-3"></div>
-				<div class="se-card">
-					<div class="item">
-						<input asp-for="Name" placeholder="General Checkup" required />
-					</div>
-					<div class="item">
-						<input asp-for="Duration" type="number" step="any" min="0" placeholder="1 (hours)" required />
-					</div>
-					<div class="item">
-						<input asp-for="Price" type="number" min="0" placeholder="300" required />
-					</div>
-					<div class="item">
-						<button type="button" class="c-button" style="visibility:hidden;">Edit</button>
-					</div>
-					<div class="item  f-end">
-						<button type="submit" class="c-button">Create</button>
-					</div>
-				</div>
-			</form>
-		</div>
-	</div>
-</section>
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Hizmet Ekle</h5>
+                    <a asp-controller="Admin" asp-action="Services" class="btn btn-outline-secondary btn-sm">Geri</a>
+                </div>
+
+                <div class="card-body">
+                    <form asp-controller="Services" asp-action="Create" method="post">
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Hizmet Adı</label>
+                            <input asp-for="Name" class="form-control" placeholder="Genel Muayene" required />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <label asp-for="Duration" class="form-label">Süre (saat)</label>
+                                <input asp-for="Duration" type="number" step="any" min="0.1" class="form-control" placeholder="1" required />
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label asp-for="Price" class="form-label">Fiyat (₺)</label>
+                                <input asp-for="Price" type="number" min="0" class="form-control" placeholder="300" required />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-controller="Admin" asp-action="Services" class="btn btn-outline-secondary">Vazgeç</a>
+                            <button type="submit" class="btn btn-primary">Ekle</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
