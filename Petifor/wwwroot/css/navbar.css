@@ -1,13 +1,24 @@
-﻿header {
+﻿:root {
+    --bg-offwhite: #efefef;
+    --white: #ffffff;
+    --black: #000000;
+    --dark-navy: #1a172c;
+    --light-navy: #2a2545;
+    --item-hover: #e8e8e8;
+}
+header {
     position: relative;
-    /*z-index: 100;*/
+    z-index: 10;
 }
 .petifor-nav {
     display: flex;
+    background-color: var(--bg-offwhite);
     justify-content: space-between;
-    align-items:center;
+    align-items: center;
     padding: 1rem 8%;
     box-shadow: 0px 0px 16px rgba(0,0,0,0.3);
+    max-height: 4.625rem;
+    height: 4.625rem;
 }
 
 .nav-left {
@@ -17,14 +28,15 @@
     gap: 5rem;
 }
 
-    .nav-left .logo h4 {
-        color: #1a172c;
+    .nav-left .logo {
+        color: var(--dark-navy);
         font-weight: 700;
+        font-size: 1.3rem;
         transition: all 0.2s ease;
     }
-        .nav-left .logo h4:hover {
+        .nav-left .logo:hover {
             text-shadow: 0px 0px 8px rgba(26,23,44,1);
-            color: white;
+            color: var(--white);
         }
 
 .nav-list {
@@ -41,57 +53,127 @@
         transition: all 0.2s ease;
     }
         .nav-list .item:hover {
-            color: black;
-            opacity:1;
-            background-color:#e8e8e8;
-         
+            color: var(--black);
+            opacity: 1;
+            background-color: var(--item-hover);
         }
 
 .nav-right {
-    /*min-width: 240px;*/
+    max-width: 80rem;
     display: flex;
     justify-content: flex-end;
 }
 
-.nav-btns {
-    display: flex;
-    justify-content: space-between;
-    align-items:center;
-    gap: 1rem;
-}
+    .nav-right .nav-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+    }
 
 .welcome {
     margin-right:3rem;
 }
-
-.logout-form {
+.welcome-text {
+    display:flex;
+    align-items:center;
 }
 
 .logout-btn {
     display: inline-flex;
     line-height: 1.4;
-    color: #1a172c;
+    color: var(--dark-navy);
     border-style: none;
-    border: solid 2px rgba(26, 23, 44,0.5);
-    background-color: #efefef;
+    border: solid 1px var(--light-navy);
+    background-color: var(--bg-offwhite);
     padding: 0.5rem 1.1rem;
     font-size: 0.9rem;
     border-radius: 12px;
     transition: background-color 0.3s ease,color 0.3s ease;
 }
     .logout-btn:hover {
-        background-color: #2a2545;
-        color: white;
+        background-color: var(--light-navy);
+        color: var(--white);
     }
 
-
-.login-btn {
-
-}
-
 .appointment {
-    background-color: #2a2545;
+    background-color: var(--light-navy);
     border: none;
-    color: #efefef;
+    color: var(--bg-offwhite);
     align-items: center;
 }
+.petifor-footer {
+    background-color: var(--item-hover);
+}
+/*sidebar*/
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 250px;
+    background-color: var(--bg-offwhite);
+    /*backdrop-filter:blur(10px);*/
+    box-shadow: 0px 0px 16px rgba(0,0,0,0.3);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    gap: 1rem;
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+
+}
+    .sidebar.active {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .sidebar .logo {
+        color: var(--dark-navy);
+        font-weight: 700;
+        font-size: 1.3rem;
+        transition: all 0.2s ease;
+    }
+    .sidebar .nav-list {
+        display: flex;
+        flex-direction:column;
+        align-items: center;
+        gap: 0.3rem;
+    }
+        .sidebar .nav-list .item {
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.7;
+            padding: 0.6rem;
+        }
+    .sidebar .sidebar-head {
+        display: flex;
+        /*justify-content: center;*/
+        align-items: center;
+        gap:2.675rem;
+        width:100%;
+    }
+
+.hideOnDesktop {
+    display:none;
+}
+
+@media(max-width: 1280px) {
+    .hideOnMobile {
+        display: none;
+    }
+
+    .hideOnDesktop {
+        display: block;
+    }
+}
+
+/*@media(max-width: 400px) {
+    .sidebar {
+        width:100%;
+    }
+}*/

@@ -94,8 +94,11 @@ namespace Petifor.Controllers
             }
 
             // Rule: hours can't change while pending/active appointments exist
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
             var hasOpen = await _context.Appointments.AnyAsync(a =>
                 a.Vet.Id == uid &&
+                a.Date >= today &&
                 (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Active));
             if (hasOpen)
             {

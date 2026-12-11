@@ -20,7 +20,6 @@ namespace Petifor.Controllers
             return View();
         }
 
-        [Authorize]
         public IActionResult Contact()
         {
             return View();

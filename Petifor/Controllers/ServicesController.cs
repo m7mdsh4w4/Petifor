@@ -58,9 +58,13 @@ namespace Petifor.Controllers
             ValidateValues(model);
 
             // Rule: duration can't change while pending/active appointments use this service
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
+            // Rule: duration can't change while pending/active appointments use this service
             if (service.Duration != model.Duration &&
                 await _context.Appointments.AnyAsync(a =>
                     a.Service.ServiceId == service.ServiceId &&
+                    a.Date >= today &&
                     (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Active)))
             {
                 ModelState.AddModelError(nameof(Service.Duration),

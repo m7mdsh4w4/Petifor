@@ -1,0 +1,17 @@
+﻿@using Microsoft.AspNetCore.Identity;
+@using Petifor.Models.Entities;
+@inject SignInManager<ApplicationUser> signInManager;
+@inject UserManager<ApplicationUser> userManager;
+
+@if (signInManager.IsSignedIn(User))
+{
+    var currentUser = await userManager.GetUserAsync(User);
+
+    <form asp-controller="Account" asp-action="Logout" method="post" class=""><button type="submit" class="item btn" href="">Çıkış Yap</button></form>
+    <a asp-controller="Appointments" asp-action="Create" class="item">Randevu Al</a>
+
+}
+else
+{
+    <a asp-controller="Account" asp-action="Login" class="item">Giriş Yap</a>
+}

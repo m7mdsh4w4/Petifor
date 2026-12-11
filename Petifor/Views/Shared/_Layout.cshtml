@@ -16,53 +16,72 @@
 	@await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
-	
 	<header>
+		<aside class="sidebar" >
+			<div class="sidebar-head">
+				<a onclick=hideSidebar() style="cursor:pointer;"><img src="~/Images/menu.png" /></a>
+				<a class="logo" asp-controller="Home" asp-action="Index">Petifor </a>
+			</div>
+			<div class="nav-list">
+				<partial name="_LoginPartialSidebar" />
+				<a asp-controller="Home" asp-action="Index" class="item">Ana Sayfa</a>
+				<a asp-controller="Home" asp-action="Services" class="item">Hizmetler</a>
+				@if (User.IsInRole("Customer"))
+				{
+					<a asp-controller="Appointments" asp-action="Index" class="item">Randevularım</a>
+					<a asp-controller="Pets" asp-action="Index" class="item">Hayvanlarım</a>
+				}
+				else if (User.IsInRole("Vet"))
+				{
+					<a asp-controller="VetPanel" asp-action="Index" class="item">Panelim</a>
+					<a asp-controller="Appointments" asp-action="Index" class="item">Randevularım</a>
+					<a asp-controller="VetPanel" asp-action="Profile" class="item">Profilim</a>
+				}
+				else if (User.IsInRole("Admin"))
+				{
+					<a asp-controller="Admin" asp-action="Index" class="item">Yönetim</a>
+				}
+				<a asp-controller="Home" asp-action="Contact" class="item">İletişim</a>
+			</div>
+		</aside>
 		<div class="petifor-nav">
 			<div class="nav-left">
-				<a class="logo" asp-controller="Home" asp-action="Index">
-					<h4>Petifor</h4>
-				</a>
-				<div class="nav-list">
-	<a asp-controller="Home" asp-action="Index" class="item">Ana Sayfa</a>
-	<a asp-controller="Home" asp-action="Services" class="item">Hizmetler</a>
-
-	@if (User.IsInRole("Customer"))
-	{
-		<a asp-controller="Appointments" asp-action="Index" class="item">Randevularım</a>
-		<a asp-controller="Pets" asp-action="Index" class="item">Hayvanlarım</a>
-	}
-	else if (User.IsInRole("Vet"))
-	{
-		<a asp-controller="VetPanel" asp-action="Index" class="item">Panelim</a>
-		<a asp-controller="Appointments" asp-action="Index" class="item">Randevularım</a>
-		<a asp-controller="VetPanel" asp-action="Profile" class="item">Profilim</a>
-	}
-	else if (User.IsInRole("Admin"))
-	{
-		<a asp-controller="Admin" asp-action="Index" class="item">Yönetim</a>
-	}
-
-	<a asp-controller="Home" asp-action="Contact" class="item">İletişim</a>
-</div>
+				<a class="logo" asp-controller="Home" asp-action="Index">Petifor</a>
+				<div class="nav-list hideOnMobile">
+					<a asp-controller="Home" asp-action="Index" class="item">Ana Sayfa</a>
+					<a asp-controller="Home" asp-action="Services" class="item">Hizmetler</a>
+					@if (User.IsInRole("Customer"))
+					{
+						<a asp-controller="Appointments" asp-action="Index" class="item">Randevularım</a>
+						<a asp-controller="Pets" asp-action="Index" class="item">Hayvanlarım</a>
+					}
+					else if (User.IsInRole("Vet"))
+					{
+						<a asp-controller="VetPanel" asp-action="Index" class="item">Panelim</a>
+						<a asp-controller="Appointments" asp-action="Index" class="item">Randevularım</a>
+						<a asp-controller="VetPanel" asp-action="Profile" class="item">Profilim</a>
+					}
+					else if (User.IsInRole("Admin"))
+					{
+						<a asp-controller="Admin" asp-action="Index" class="item">Yönetim</a>
+					}
+					<a asp-controller="Home" asp-action="Contact" class="item">İletişim</a>
+				</div>
 			</div>
 			<div class="nav-right">
 				<div class="nav-btns">
 					<partial name="_LoginPartial" />
+					<a onclick=showSidebar() style="cursor:pointer;" class="hideOnDesktop"><img src="~/Images/menu.png" /></a>
 				</div>
 			</div>
 		</div>
 	</header>
 
-
-    
+	<main role="main" class="">
+		@RenderBody()
+	</main>
 	
-		<main role="main" class="">
-
-			@RenderBody()
-		</main>
-	
-	<footer class="bg-body-tertiary text-center py-4 mt-auto border-top">
+	<footer class="text-center py-4 mt-auto border-top petifor-footer">
 		<div class="container">
 			<span class="text-body-secondary">&copy; 2026 <a asp-controller="Home" asp-action="Index">Petifor.</a> All rights reserved.</span>
 		</div>
@@ -71,6 +90,16 @@
 	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="~/js/site.js" asp-append-version="true"></script>
 	<script src="~/js/navbar.js" asp-append-version="true"></script>
+	<script>
+			function showSidebar() {
+				const sidebar = document.querySelector('.sidebar')
+				sidebar.classList.add('active')
+			}
+			function hideSidebar() {
+				const sidebar = document.querySelector('.sidebar')
+				sidebar.classList.remove('active')
+			}
+	</script>
 	@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

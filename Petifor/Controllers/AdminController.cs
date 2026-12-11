@@ -86,7 +86,10 @@ namespace Petifor.Controllers
                 return RedirectToAction(nameof(Clinic));
             }
 
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
             var conflict = await _context.Appointments.AnyAsync(a =>
+                a.Date >= today &&
                 (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Active) &&
                 (a.StartingHour < startingHour || a.FinishingHour > finishingHour));
 

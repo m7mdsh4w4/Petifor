@@ -214,8 +214,11 @@ namespace Petifor.Controllers
         }
         private Task<bool> HasOpenAppointments(string vetId)
         {
+            var today = DateOnly.FromDateTime(DateTime.Today);
+
             return _context.Appointments.AnyAsync(a =>
                 a.Vet.Id == vetId &&
+                a.Date >= today &&
                 (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Active));
         }
         private async Task ValidateHoursAsync(Vet model)
