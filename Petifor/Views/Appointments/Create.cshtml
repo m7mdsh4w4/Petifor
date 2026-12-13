@@ -72,7 +72,10 @@
                                 </div>
                                 <div class="col-sm-6 mb-3">
                                     <label asp-for="StartTime" class="form-label">Başlangıç Saati</label>
-                                    <input asp-for="StartTime" type="time" class="form-control" required />
+                                    <select asp-for="StartTime" class="form-select" required>
+                                        <option value="">-- saat seçin --</option>
+                                    </select>
+                                    <div id="slotHint" class="form-text"></div>
                                 </div>
                             </div>
 
@@ -104,6 +107,12 @@
     <script>
         const service = document.getElementById("ServiceId");
         const vet = document.getElementById("VetId");
+        const dateInp = document.getElementById("Date");
+        const timeSel = document.getElementById("StartTime");
+        const hint = document.getElementById("slotHint");
+        const apptId = "@Model.AppointmentId";
+        const initialTime = "@($"{Model.StartTime:HH:mm}")";
+        let requestNo = 0;
 
         // sadece seçilen hizmeti veren veterinerleri göster
         function filterVets() {
@@ -118,9 +127,65 @@
             if (!selectedStillValid) vet.value = "";
         }
 
-        if (service && vet) {
-            service.addEventListener("change", filterVets);
+        // REST API: seçilen hizmet + tarih için boş saatleri getir
+        async function loadSlots() {
+            const keep = timeSel.value || initialTime;
+            timeSel.innerHTML = '<option value="">-- saat seçin --</option>';
+            hint.textContent = "";
+
+            if (service.value === "0" || !vet.value || !dateInp.value) {
+                hint.textContent = "Önce hizmet, veteriner ve tarih seçin.";
+                return;
+            }
+
+            const myRequest = ++requestNo;
+            let url = `/api/vets/available?serviceId=${service.value}&date=${dateInp.value}`;
+            if (apptId !== "0") url += `&ignoreAppointmentId=${apptId}`;
+
+            let res;
+            try { res = await fetch(url); }
+            catch { hint.textContent = "Saatler yüklenemedi."; return; }
+            if (myRequest !== requestNo) return;   // eski istek, yoksay
+
+            if (!res.ok) {
+                let msg = "Saatler yüklenemedi.";
+                try { const e = await res.json(); if (e.message) msg = e.message; } catch { }
+                hint.textContent = msg;
+                return;
+            }
+
+            const data = await res.json();
+            const mine = data.find(v => v.vetId === vet.value);
+            const slots = mine ? mine.slots : [];
+
+            if (slots.length === 0) {
+                hint.textContent = "Bu veteriner için seçilen günde uygun saat yok.";
+                return;
+            }
+
+            slots.forEach(s => {
+                const opt = document.createElement("option");
+                opt.value = s;
+                opt.textContent = s;
+                timeSel.appendChild(opt);
+            });
+            if (slots.includes(keep)) timeSel.value = keep;
+        }
+
+        if (service && vet && dateInp && timeSel) {
+            const now = new Date();
+            const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            dateInp.min = today;
+            if (apptId === "0" && dateInp.value < today) dateInp.value = "";
+
+            service.addEventListener("change", () => { filterVets(); loadSlots(); });
+            vet.addEventListener("change", loadSlots);
+            dateInp.addEventListener("change", loadSlots);
+
             filterVets();
+            loadSlots();
         }
     </script>
+
+    <partial name="_ValidationScriptsPartial" />
 }

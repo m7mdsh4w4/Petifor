@@ -17,6 +17,8 @@
                 --bs-body-font-family: 'Public Sans', sans-serif;
             }
     </style>
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
@@ -71,7 +73,7 @@
                     <span class="text-muted">@User.Identity?.Name</span>
                 </header>
 
-                <main class="flex-grow-1 bg-body-tertiary">
+                <main class="flex-grow-1 ">
                     @RenderBody()
                 </main>
             </div>
@@ -84,3 +86,7 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

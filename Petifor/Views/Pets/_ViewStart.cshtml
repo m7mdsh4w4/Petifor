@@ -1,3 +1,14 @@
 ﻿@{
     Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    // if (User.IsInRole("Admin"))
+    // {
+    //     Layout = "_AdminLayout";        
+    // }
+    // else if (User.IsInRole("Vet"))
+    // {
+    //     Layout = "_VetLayout"; 
+    // }else
+    // {
+    //     Layout = "_CustomerLayout";
+    // }
 }

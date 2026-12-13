@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Petifor.Data;
 using Petifor.Models.Enums;
+using Petifor.Dtos;
 
 namespace Petifor.Services
 {
@@ -64,6 +65,45 @@ namespace Petifor.Services
                 return new SlotCheck("The vet already has an appointment that overlaps this time.", end);
 
             return new SlotCheck(null, end);
+        }
+
+        // Free start times (30-minute grid) per vet for a service on a date.
+        // Uses ValidateSlotAsync so the booking rules live in exactly one place.
+        public async Task<List<AvailableVetDto>> GetAvailableSlotsAsync(int serviceId, DateOnly date, int? ignoreAppointmentId = null)
+        {   
+
+            var vets = await _context.Vets.AsNoTracking()
+                .Where(v => v.Services.Any(s => s.ServiceId == serviceId))
+                .OrderBy(v => v.Name)
+                .ToListAsync();
+
+            var result = new List<AvailableVetDto>();
+
+            foreach (var vet in vets)
+            {
+                var slots = new List<string>();
+
+                for (var t = vet.StartingHour; t < vet.FinishingHour;)
+                {
+                    var check = await ValidateSlotAsync(vet.Id, serviceId, date, t, ignoreAppointmentId);
+                    if (check.Error == null)
+                        slots.Add(t.ToString("HH:mm"));
+
+                    var next = t.AddMinutes(30);
+                    if (next <= t) break;          // wrapped past midnight
+                    t = next;
+                }
+
+                result.Add(new AvailableVetDto
+                {
+                    VetId = vet.Id,
+                    VetName = vet.Name,
+                    Specialities = vet.Specialities,
+                    Slots = slots
+                });
+            }
+
+            return result;
         }
     }
 }
