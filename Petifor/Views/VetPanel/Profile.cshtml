@@ -39,7 +39,7 @@
                     </dl>
 
                     <hr />
-                    <h6>Çalışma Saatleri</h6>
+                    <h6 class="my-3">Çalışma Saatleri</h6>
                     <form asp-controller="VetPanel" asp-action="UpdateHours" method="post">
                         <div class="row g-3 align-items-end">
                             <div class="col-sm-4">
@@ -53,7 +53,7 @@
                                        value="@Model.FinishingHour.ToString("HH:mm")" required />
                             </div>
                             <div class="col-sm-4 text-sm-end">
-                                <button type="submit" class="btn btn-primary">Saatleri Güncelle</button>
+                                <button type="submit" class="petifor-button">Saatleri Güncelle</button>
                             </div>
                         </div>
                     </form>

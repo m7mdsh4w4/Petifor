@@ -7,8 +7,8 @@
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">Veteriner Detayı</h5>
                     <div class="d-flex gap-2">
-                        <a asp-controller="Vets" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">Düzenle</a>
-                        <a asp-controller="Admin" asp-action="Vets" class="btn btn-outline-secondary btn-sm">Geri</a>
+                        <a asp-controller="Vets" asp-action="Edit" asp-route-id="@Model.Id" class="petifor-button">Düzenle</a>
+                        <a asp-controller="Admin" asp-action="Vets" class="petifor-button">Geri</a>
                     </div>
                 </div>
 
@@ -32,7 +32,7 @@
                             {
                                 foreach (var service in Model.Services)
                                 {
-                                    <span class="badge text-bg-primary me-1">@service.Name</span>
+                                    <span class="badge text-bg-dark">@service.Name</span>
                                 }
                             }
                             else

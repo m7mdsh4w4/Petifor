@@ -10,7 +10,7 @@
     <div class="welcome hideOnMobile ">
         <span class="welcome-text"> Hoş geldin, <b> @currentUser?.Name</b>  &nbsp;  &nbsp; <img src="~/Images/user.png" />  </span>
     </div>
-    <a asp-controller="Appointments" asp-action="Create" class="appointment logout-btn hideOnMobile">Randevu Al</a>
+    <a asp-controller="Appointments" asp-action="Create" class="nav-appointment logout-btn hideOnMobile">Randevu Al</a>
     <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit" class="logout-btn hideOnMobile">Çıkış Yap</button></form>
 }
 else

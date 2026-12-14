@@ -5,9 +5,9 @@
 }
 
 <div class="container my-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">Hoş geldiniz, @ViewBag.VetName</h4>
-        <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-primary btn-sm">Tüm Randevularım</a>
+    <div class="d-flex justify-content-between align-items-center mb-3 ">
+        <h4 class="mb-0 card p-3">Hoş geldiniz, @ViewBag.VetName</h4>
+        <a asp-controller="Appointments" asp-action="Index" class="petifor-button">Tüm Randevularım</a>
     </div>
 
     <div class="card mb-4">
@@ -15,7 +15,7 @@
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
-                    <tr>
+                    <tr class="petifor-table-row">
                         <th>Tarih</th>
                         <th>Saat</th>
                         <th>Hayvan</th>
@@ -27,20 +27,20 @@
                 <tbody>
                     @foreach (var a in pending)
                     {
-                        <tr>
+                        <tr class="petifor-table-row">
                             <td>@a.Date.ToString("dd/MM/yyyy")</td>
                             <td>@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</td>
                             <td>@a.Pet.Name</td>
                             <td>@a.Service.Name</td>
                             <td>@a.Customer.Name</td>
                             <td class="text-end">
-                                <a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="btn btn-outline-primary btn-sm">İncele</a>
+                                <a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="petifor-button">İncele</a>
                             </td>
                         </tr>
                     }
                     @if (!pending.Any())
                     {
-                        <tr><td colspan="6" class="text-center text-muted py-3">Bekleyen talep yok.</td></tr>
+                        <tr ><td colspan="6" class="text-center text-muted py-3">Bekleyen talep yok.</td></tr>
                     }
                 </tbody>
             </table>
@@ -52,7 +52,7 @@
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
-                    <tr>
+                    <tr class="petifor-table-row">
                         <th>Saat</th>
                         <th>Hayvan</th>
                         <th>Hizmet</th>
@@ -64,14 +64,14 @@
                 <tbody>
                     @foreach (var a in Model)
                     {
-                        <tr>
+                       <tr class="petifor-table-row">
                             <td>@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</td>
                             <td>@a.Pet.Name</td>
                             <td>@a.Service.Name</td>
                             <td>@a.Customer.Name</td>
-                            <td><span class="badge @a.Status.BadgeClass()">@a.Status.ToTurkish()</span></td>
+                            <td><span class="badge text-bg-dark">@a.Status.ToTurkish()</span></td>
                             <td class="text-end">
-                                <a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="btn btn-outline-primary btn-sm">Aç</a>
+                                <a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.AppointmentId" class="petifor-button">Aç</a>
                             </td>
                         </tr>
                     }

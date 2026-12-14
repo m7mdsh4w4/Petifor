@@ -17,7 +17,7 @@
                     @if (!pets.Any())
                     {
                         <p>Önce bir evcil hayvan eklemelisiniz.</p>
-                        <a asp-controller="Pets" asp-action="Create" class="btn btn-primary">Evcil Hayvan Ekle</a>
+                        <a asp-controller="Pets" asp-action="Create" class="petifor-button">Evcil Hayvan Ekle</a>
                     }
                     else
                     {
@@ -87,13 +87,13 @@
                             <div class="d-flex justify-content-end gap-2">
                                 @if (isEdit)
                                 {
-                                    <a asp-action="Details" asp-route-id="@Model.AppointmentId" class="btn btn-outline-secondary">Vazgeç</a>
+                                    <a asp-action="Details" asp-route-id="@Model.AppointmentId" class="petifor-button">Vazgeç</a>
                                 }
                                 else
                                 {
-                                    <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+                                    <a asp-action="Index" class="petifor-button">Vazgeç</a>
                                 }
-                                <button type="submit" class="btn btn-primary">@(isEdit ? "Kaydet" : "Randevu Al")</button>
+                                <button type="submit" class="petifor-button">@(isEdit ? "Kaydet" : "Randevu Al")</button>
                             </div>
                         </form>
                     }

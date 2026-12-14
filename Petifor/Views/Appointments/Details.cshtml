@@ -11,7 +11,7 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Randevu Detayı</h5>
-            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Geri</a>
+            <a asp-action="Index" class="petifor-button">Geri</a>
         </div>
 
         <div class="card-body">
@@ -22,7 +22,7 @@
 
             <dl class="row mb-0">
                 <dt class="col-sm-3">Durum</dt>
-                <dd class="col-sm-9"><span class="badge @Model.Status.BadgeClass()">@Model.Status.ToTurkish()</span></dd>
+                <dd class="col-sm-9"><span>@Model.Status.ToTurkish()</span></dd>
 
                 <dt class="col-sm-3">Tarih</dt>
                 <dd class="col-sm-9">@Model.Date.ToString("dd/MM/yyyy")</dd>
@@ -57,34 +57,34 @@
 
             <hr />
 
-            <div class="d-flex flex-wrap gap-2">
+            <div class="d-flex flex-wrap gap-2 mt-4">
                 @if (isStaff && Model.Status == AppointmentStatus.Pending)
                 {
                     <form asp-action="Approve" asp-route-id="@Model.AppointmentId" method="post">
-                        <button type="submit" class="btn btn-success">Onayla</button>
+                        <button type="submit" class="petifor-button">Onayla</button>
                     </form>
                     <form asp-action="Reject" asp-route-id="@Model.AppointmentId" method="post"
                           onsubmit="return confirm('Bu randevu reddedilsin mi?');">
-                        <button type="submit" class="btn btn-outline-danger">Reddet</button>
+                        <button type="submit" class="petifor-button">Reddet</button>
                     </form>
                 }
 
                 @if (isCustomer && open && !started)
                 {
-                    <a asp-action="Edit" asp-route-id="@Model.AppointmentId" class="btn btn-outline-primary">Düzenle</a>
+                    <a asp-action="Edit" asp-route-id="@Model.AppointmentId" class="petifor-button">Düzenle</a>
                 }
 
                 @if (open && (isStaff || !started))
                 {
                     <form asp-action="Cancel" asp-route-id="@Model.AppointmentId" method="post"
                           onsubmit="return confirm('Bu randevu iptal edilsin mi?');">
-                        <button type="submit" class="btn btn-outline-danger">Randevuyu İptal Et</button>
+                        <button type="submit" class="petifor-button">Randevuyu İptal Et</button>
                     </form>
                 }
 
                 @if (isStaff)
                 {
-                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.Pet.PetId" class="btn btn-outline-secondary">Hayvanın Aşıları</a>
+                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.Pet.PetId" class="petifor-button">Hayvanın Aşıları</a>
                 }
             </div>
 
@@ -93,7 +93,7 @@
                 <form asp-action="Complete" asp-route-id="@Model.AppointmentId" method="post" class="border-top mt-4 pt-3">
                     <label for="examNote" class="form-label">Muayene Notu</label>
                     <textarea id="examNote" name="examNote" class="form-control mb-3" rows="4" maxlength="2000" required></textarea>
-                    <button type="submit" class="btn btn-primary">Tamamlandı Olarak İşaretle</button>
+                    <button type="submit" class="petifor-button">Tamamlandı Olarak İşaretle</button>
                 </form>
             }
         </div>

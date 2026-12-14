@@ -167,3 +167,93 @@
     }
 }
 */
+
+/*.card{
+    background-color:red;
+}
+*/
+
+.petifor-button {
+    padding: 0.6rem 1.2rem;
+    background-color: var(--light-navy);
+    color: var(--bg-offwhite);
+    border-radius: 12px;
+    transition: background-color 0.3s ease;
+    text-align:center;
+    border:none;
+}
+    .petifor-button:hover {
+        background-color: var(--dark-navy);
+    }
+
+.petifor-ul {
+    display:flex;
+    /*background-color: pink;*/
+    /*border-bottom:solid 1px var(--dark-navy);*/
+}
+    .petifor-ul .item {
+        padding: 1.3rem;
+        color: var(--dark-navy);
+        transition: all 0.3s ease;
+    }
+
+        .petifor-ul .item:hover {
+            background-color: var(--light-navy);
+            color: white;
+        }
+
+
+
+.petifor-table-row td:first-child {
+    border-radius: 12px 0 0 12px ;
+}
+.petifor-table-row td:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.petifor-table-row td, .petifor-table-row th {
+    padding: 1rem;
+    background-color: var(--bg-offwhite);
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    background-color: var(--bg-offwhite);
+    box-shadow:0px 0px 16px rgba(0,0,0,0.2);
+    padding:0.3rem;
+}
+.card-header {
+    padding: 1rem;
+    background-color: var(--bg-offwhite);
+}
+
+.table {
+    border-radius:12px
+}
+
+dl dd{
+   padding: 0.6rem;
+}
+
+dl dt {
+    padding: 0.6rem;
+}
+
+.nav-link{
+    border-radius:4px !important; 
+}
+    .nav-item:hover {
+        background-color:rgba(0,0,0,0.2);
+    }
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: rgba(0,0,0,0.0); /* background of the active link */
+}
+
+.nav {
+    gap:0rem;
+}
+.nav-item ,.nav-item {
+    padding:1rem
+}

@@ -5,12 +5,12 @@
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Evcil Hayvan Detayı</h5>
             <div class="d-flex gap-2">
-                <a asp-action="Edit" asp-route-id="@Model.PetId" class="btn btn-outline-primary btn-sm">Düzenle</a>
+                <a asp-action="Edit" asp-route-id="@Model.PetId" class="petifor-button">Düzenle</a>
                 @if (User.IsInRole("Admin"))
                 {
-                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.PetId" class="btn btn-outline-secondary btn-sm">Aşılar</a>
+                    <a asp-controller="VaccineRecords" asp-action="Index" asp-route-petId="@Model.PetId" class="petifor-button">Aşılar</a>
                 }
-                <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="btn btn-outline-secondary btn-sm">Geri</a>
+                <a asp-action="Index" asp-route-customerId="@Model.CustomerId" class="petifor-button">Geri</a>
             </div>
         </div>
 
@@ -36,10 +36,10 @@
             </dl>
 
             <hr />
-            <h6>Aşı Kayıtları</h6>
+            <h6 class="my-4">Aşı Kayıtları</h6>
             @if (Model.Vaccines.Any())
             {
-                <ul class="list-group">
+                <ul class="list-group ">
                     @foreach (var v in Model.Vaccines.OrderByDescending(v => v.DateGiven))
                     {
                         <li class="list-group-item">

@@ -10,31 +10,27 @@
 <div class="container my-4">
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">@(isCustomer || isVet ? "Randevularım" : "Tüm Randevular")</h5>
+            <h4>@(isCustomer || isVet ? "Randevularım" : "Tüm Randevular")</h4>
             @if (isCustomer)
             {
-                <a asp-action="Create" class="btn btn-primary btn-sm">Randevu Al +</a>
+                <a asp-action="Create" class="petifor-button">Randevu Al +</a>
             }
         </div>
 
-        <div class="card-body pb-0">
-            <ul class="nav nav-pills">
-                <li class="nav-item">
-                    <a asp-action="Index" class="nav-link @(current == null ? "active" : "")">Tümü</a>
-                </li>
+        <div>
+            <div class="petifor-ul">
+                <a asp-action="Index" class="item @(current == null ? "active" : "")">Tümü</a>
                 @foreach (var s in Enum.GetValues<AppointmentStatus>())
                 {
-                    <li class="nav-item">
-                        <a asp-action="Index" asp-route-status="@s" class="nav-link @(current == s ? "active" : "")">@s.ToTurkish()</a>
-                    </li>
+                    <a asp-action="Index" asp-route-status="@s" class="item @(current == s ? "active" : "")">@s.ToTurkish()</a>
                 }
-            </ul>
+            </div>
         </div>
 
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
+            <table class="table table-hover align-middle">
                 <thead>
-                    <tr>
+                    <tr class="petifor-table-row">
                         <th>Tarih</th>
                         <th>Saat</th>
                         <th>Hayvan</th>
@@ -54,23 +50,15 @@
                 <tbody>
                     @foreach (var a in Model)
                     {
-                        <tr>
+                        <tr class="petifor-table-row">
                             <td>@a.Date.ToString("dd/MM/yyyy")</td>
                             <td>@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</td>
                             <td>@a.Pet.Name</td>
                             <td>@a.Service.Name</td>
-                            @if (!isCustomer)
-                            {
-                                <td>@a.Customer.Name</td>
-                            }
-                            @if (!isVet)
-                            {
-                                <td>@a.Vet.Name</td>
-                            }
-                            <td><span class="badge @a.Status.BadgeClass()">@a.Status.ToTurkish()</span></td>
-                            <td class="text-end">
-                                <a asp-action="Details" asp-route-id="@a.AppointmentId" class="btn btn-outline-primary btn-sm">Detay</a>
-                            </td>
+                            @if (!isCustomer){<td>@a.Customer.Name</td>}
+                            @if (!isVet){<td>@a.Vet.Name</td>}
+                            <td><span class="">@a.Status.ToTurkish()</span></td>
+                            <td class="text-end"><a asp-action="Details" asp-route-id="@a.AppointmentId" class="petifor-button">Detay</a></td>
                         </tr>
                     }
 

@@ -11,10 +11,11 @@
 	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 	<link rel="stylesheet" href="~/css/navbar.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/css/footer.css" asp-append-version="true" />
 	<link rel="stylesheet" href="~/css/crud.css" asp-append-version="true" />
 	@await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
+<body class="@(ViewData["BodyClass"])">
 	<header>
 		<aside class="sidebar" >
 			<div class="sidebar-head">

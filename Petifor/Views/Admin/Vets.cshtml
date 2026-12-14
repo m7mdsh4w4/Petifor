@@ -4,13 +4,13 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Veteriner Hekimler</h5>
-            <a asp-controller="Vets" asp-action="Create" class="btn btn-primary btn-sm">Veteriner Ekle +</a>
+            <a asp-controller="Vets" asp-action="Create" class="petifor-button">Veteriner Ekle +</a>
         </div>
 
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
-                    <tr>
+                    <tr class="petifor-table-row">
                         <th>Veteriner Adı</th>
                         <th>Uzmanlık</th>
                         <th>Çalışma Saatleri</th>
@@ -20,15 +20,15 @@
                 <tbody>
                     @foreach (var vet in Model)
                     {
-                        <tr>
+                        <tr class="petifor-table-row">
                             <td>@vet.Name</td>
                             <td>@vet.Specialities</td>
                             <td>@vet.StartingHour.ToString("HH:mm") - @vet.FinishingHour.ToString("HH:mm")</td>
                             <td class="text-end">
                                 <div class="d-inline-flex gap-1">
-                                    <a asp-controller="Vets" asp-action="Details" asp-route-id="@vet.Id" class="btn btn-outline-secondary btn-sm">Detay</a>
-                                    <a asp-controller="Vets" asp-action="Edit" asp-route-id="@vet.Id" class="btn btn-outline-primary btn-sm">Düzenle</a>
-                                    <a asp-controller="Vets" asp-action="Delete" asp-route-id="@vet.Id" class="btn btn-outline-danger btn-sm">Sil</a>
+                                    <a asp-controller="Vets" asp-action="Details" asp-route-id="@vet.Id" class="petifor-button">Detay</a>
+                                    <a asp-controller="Vets" asp-action="Edit" asp-route-id="@vet.Id" class="petifor-button">Düzenle</a>
+                                    <a asp-controller="Vets" asp-action="Delete" asp-route-id="@vet.Id" class="petifor-button">Sil</a>
                                 </div>
                             </td>
                         </tr>
@@ -36,7 +36,7 @@
 
                     @if (!Model.Any())
                     {
-                        <tr>
+                        <tr >
                             <td colspan="4" class="text-center text-muted py-3">Henüz veteriner yok.</td>
                         </tr>
                     }

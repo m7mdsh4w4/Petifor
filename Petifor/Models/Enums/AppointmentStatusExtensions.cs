@@ -12,13 +12,13 @@
             _ => status.ToString()
         };
 
-        public static string BadgeClass(this AppointmentStatus status) => status switch
-        {
-            AppointmentStatus.Pending => "text-bg-warning",
-            AppointmentStatus.Active => "text-bg-success",
-            AppointmentStatus.Completed => "text-bg-primary",
-            AppointmentStatus.Rejected => "text-bg-danger",
-            _ => "text-bg-secondary"
-        };
+        //public static string BadgeClass(this AppointmentStatus status) => status switch
+        //{
+        //    AppointmentStatus.Pending => "text-bg-warning",
+        //    AppointmentStatus.Active => "text-bg-success",
+        //    AppointmentStatus.Completed => "text-bg-primary",
+        //    AppointmentStatus.Rejected => "text-bg-danger",
+        //    _ => "text-bg-secondary"
+        //};
     }
 }

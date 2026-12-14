@@ -10,20 +10,20 @@
             <div class="d-flex gap-2">
                 @if (User.IsInRole("Admin"))
                 {
-                    <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="btn btn-outline-secondary btn-sm">Geri</a>
+                    <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="petifor-button">Geri</a>
                 }
                 else
                 {
-                    <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-secondary btn-sm">Geri</a>
+                    <a asp-controller="Appointments" asp-action="Index" class="petifor-button">Geri</a>
                 }
-                <a asp-action="Create" asp-route-petId="@Model.PetId" class="btn btn-primary btn-sm">Aşı Ekle +</a>
+                <a asp-action="Create" asp-route-petId="@Model.PetId" class="petifor-button">Aşı Ekle +</a>
             </div>
         </div>
 
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
-                    <tr>
+                    <tr class="petifor-table-row">
                         <th>Aşı</th>
                         <th>Uygulama Tarihi</th>
                         <th>Sonraki Doz</th>
@@ -33,7 +33,7 @@
                 <tbody>
                     @foreach (var v in Model.Vaccines.OrderByDescending(v => v.DateGiven))
                     {
-                        <tr>
+                        <tr class="petifor-table-row">
                             <td>@v.Name</td>
                             <td>@v.DateGiven.ToString("dd/MM/yyyy")</td>
                             <td>
@@ -52,10 +52,10 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-inline-flex gap-1">
-                                    <a asp-action="Edit" asp-route-id="@v.VaccineRecordId" class="btn btn-outline-primary btn-sm">Düzenle</a>
+                                    <a asp-action="Edit" asp-route-id="@v.VaccineRecordId" class="petifor-button">Düzenle</a>
                                     <form asp-action="Delete" asp-route-id="@v.VaccineRecordId" method="post"
                                           onsubmit="return confirm('Bu aşı kaydı silinsin mi?');">
-                                        <button type="submit" class="btn btn-outline-danger btn-sm">Sil</button>
+                                        <button type="submit" class="petifor-button">Sil</button>
                                     </form>
                                 </div>
                             </td>
@@ -64,7 +64,7 @@
 
                     @if (!Model.Vaccines.Any())
                     {
-                        <tr>
+                        <tr class="petifor-table-row">
                             <td colspan="4" class="text-center text-muted py-3">Henüz aşı kaydı yok.</td>
                         </tr>
                     }

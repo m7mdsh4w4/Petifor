@@ -1,9 +1,18 @@
 :root {
-    --bg-body: #efefef; 
-    --bg-text: #1a172c; 
-    --bg-cat: #f8c3af; 
+    --bg-offwhite: #efefef;
+    --white: #ffffff;
+    --black: #000000;
+    --dark-navy: #1a172c;
+    --light-navy: #2a2545;
+    --item-hover: #e8e8e8;
+    --bg-cat: #fed3c3;
+    --bg-cat: #f1baa2;
+    --bg-button: #414042;
+    --bg-button2: #2a292a;
+    --kahve: #e9dfb8;
 }
-/*
+
+
 ul, ol {
     list-style: none;
     margin: 0;
@@ -14,10 +23,6 @@ label {
     margin: 0;
 }
 
-button, input, select, textarea {
-    font: inherit;
-}
-
 
 table {
     border-collapse: collapse;
@@ -25,7 +30,11 @@ table {
 
 hr, figure, blockquote {
     margin: 0;
-}*/
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
 
 h1, h2, h3, h4, h5, h6, p{
     margin: 0;
@@ -36,18 +45,57 @@ a {
     text-decoration: none;
 }
 
-html {
-    scrollbar-gutter: stable;
-}
-
 body {
     font-family: "Outfit", sans-serif;
     font-optical-sizing: auto;
-    background-color: var(--bg-body); /*white*/
-    color: var(--bg-text); /*dark*/
-
+    background-color: var(--bg-offwhite);
+    color: var(--dark-navy);
     min-height: 100vh;
     display: grid;
     grid-template-rows: auto 1fr auto;
 }
 
+    body.background-color {
+        background-color: var(--bg-cat);
+        background-image: linear-gradient(to bottom right, #fac6b9 0%, #f8c3af 45%, #f4baa6 75%, #e8ac99 100%);
+        background-attachment: fixed; /* stays put while you scroll */
+        background-repeat: no-repeat;
+    }
+
+    body.admin-color {
+        background-color: var(--light-navy);
+    }
+        body.admin-color .noradius .card {
+            border-radius: 0px;
+        }
+
+.admin-aside {
+    display:flex;
+    flex-direction:column;
+   
+}
+    .admin-aside .item {
+        font-weight:600;
+        font-size:1.2rem;
+        padding: 1rem;
+        color: white;
+        border-radius:4px;
+        transition: all 0.3s ease;
+    }
+        .admin-aside .item:hover {
+            border-radius: 20px;
+            background-color: rgba(0,0,0,0.3);
+        }
+
+.admin-color aside {
+    background-color:var(--dark-navy);
+    box-shadow:0px 0px 16px rgba(0,0,0,0.2)
+}
+.admin-logout {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+}
+    .admin-logout button {
+        width:210px;
+    }

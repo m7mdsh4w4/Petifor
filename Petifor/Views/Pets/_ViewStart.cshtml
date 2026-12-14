@@ -1,5 +1,15 @@
-﻿@{
+﻿ @{
     Layout = User.IsInRole("Admin") ? "_AdminLayout" : "_Layout";
+    if (User.IsInRole("Admin"))
+    {
+        ViewData["BodyClass"] = "admin-color";
+
+    }
+    else
+    {
+        ViewData["BodyClass"] = "background-color";
+
+    }
     // if (User.IsInRole("Admin"))
     // {
     //     Layout = "_AdminLayout";        

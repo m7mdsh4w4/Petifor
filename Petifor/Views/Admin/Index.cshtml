@@ -1,18 +1,18 @@
 ﻿@model IEnumerable<Petifor.Models.Entities.Appointment>
 @using Petifor.Models.Enums
 
-<div class="container my-4">
+<div class="container my-4 noradius">
 
     <!-- Karşılama -->
     <div class="card mb-4">
         <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-                <h2 class="h4 mb-1">Tekrar hoş geldiniz, Admin</h2>
-                <p class="text-muted mb-0">Bugün Petifor kliniğinde olan biteni burada görebilirsiniz.</p>
+                <h2 class="h4 mb-1">Admin</h2>
+                <p class="mb-0">Bugün Petifor kliniğinde olan biteni burada görebilirsiniz.</p>
             </div>
             <div class="d-flex gap-2">
-                <a asp-controller="Services" asp-action="Create" class="btn btn-primary">+ Yeni Hizmet</a>
-                <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-primary">Tüm Randevular</a>
+                <a asp-controller="Services" asp-action="Create" class="petifor-button">+ Yeni Hizmet</a>
+                <a asp-controller="Appointments" asp-action="Index" class="petifor-button">Tüm Randevular</a>
             </div>
         </div>
     </div>
@@ -22,7 +22,7 @@
         <div class="col-6 col-lg-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-muted small">Toplam Müşteri</div>
+                    <div class="  small">Toplam Müşteri</div>
                     <div class="display-6 fw-semibold">@ViewBag.CustomerCount</div>
                 </div>
             </div>
@@ -30,7 +30,7 @@
         <div class="col-6 col-lg-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-muted small">Kayıtlı Evcil Hayvan</div>
+                    <div class="  small">Kayıtlı Evcil Hayvan</div>
                     <div class="display-6 fw-semibold">@ViewBag.PetCount</div>
                 </div>
             </div>
@@ -38,7 +38,7 @@
         <div class="col-6 col-lg-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-muted small">Veteriner Hekim</div>
+                    <div class="  small">Veteriner Hekim</div>
                     <div class="display-6 fw-semibold">@ViewBag.VetCount</div>
                 </div>
             </div>
@@ -46,9 +46,9 @@
         <div class="col-6 col-lg-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-muted small">Bugünkü Randevu</div>
+                    <div class="  small">Bugünkü Randevu</div>
                     <div class="display-6 fw-semibold">@Model.Count()</div>
-                    <div class="small text-muted">@ViewBag.PendingCount onay bekleyen</div>
+                    <div class="small  ">@ViewBag.PendingCount onay bekleyen</div>
                 </div>
             </div>
         </div>
@@ -58,7 +58,7 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Bugünkü Randevular</h5>
-            <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-primary btn-sm">Tümünü Gör</a>
+            <a asp-controller="Appointments" asp-action="Index" class="petifor-button">Tümünü Gör</a>
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -75,18 +75,18 @@
                     @foreach (var a in Model)
                     {
                         <tr>
-                            <td><strong>@a.Pet.Name</strong> <span class="text-muted">• @a.Customer.Name</span></td>
+                            <td><strong>@a.Pet.Name</strong> <span class=" ">• @a.Customer.Name</span></td>
                             <td>@a.Service.Name</td>
                             <td>@a.Vet.Name</td>
                             <td>@a.StartingHour.ToString("HH:mm") - @a.FinishingHour.ToString("HH:mm")</td>
-                            <td><span class="badge @a.Status.BadgeClass()">@a.Status.ToTurkish()</span></td>
+                            <td><span class="badge text-bg-dark">@a.Status.ToTurkish()</span></td>
                         </tr>
                     }
 
                     @if (!Model.Any())
                     {
                         <tr>
-                            <td colspan="5" class="text-center text-muted py-3">Bugün için randevu yok.</td>
+                            <td colspan="5" class="text-center   py-3">Bugün için randevu yok.</td>
                         </tr>
                     }
                 </tbody>

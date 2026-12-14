@@ -2,10 +2,6 @@
     --bg-body: #efefef;
     --bg-text: #1a172c;
     --bg-text--secondary: #2a2545; /*nice*/
-    --bg-cat: #fed3c3;
-    --bg-button: #414042;
-    --bg-button2: #2a292a;
-    --kahve: #e9dfb8;
 }
 
 /*--------------------------------------------------------------------------------------------------------------------------------*/
@@ -64,16 +60,19 @@ img {
     .hero-container .item h1 {
         font-size: 6rem;
     }
+    .hero-container .item h2 {
+        font-size: 3rem;
+    }
     .hero-container .item a {
         font-size: 1.3rem;
-        background-color: var(--bg-text);
+        background-color: var(--light-navy);
         padding: 1rem 1.3rem;
         border-radius: 25vh;
         color: var(--bg-body);
         transition: all 0.2s ease;
     }
         .hero-container .item a:hover {
-            background-color: var(--bg-text--secondary);
+            background-color: var(--dark-navy);
             color: var(--bg-body);
         }
 
@@ -172,13 +171,13 @@ img {
 
 .btn-primary {
     padding: 0.85rem 1.75rem;
-    background-color: var(--bg-text);
+    background-color: var(--light-navy);
     color: var(--bg-body);
     border-radius: 25vh;
     transition: all 0.2s ease;
 }
     .btn-primary:hover {
-        background-color: var(--bg-text--secondary);
+        background-color: var(--dark-navy);
         color: white;
     }
 
@@ -221,8 +220,9 @@ img {
 /*--------------------------------------------------------------------------------------------------------------------------------*/
 
 .dark-section {
-    background-color: var(--bg-text);
-    color: var(--bg-body);
+    background-color: var(--dark-navy);
+    background-image: linear-gradient( to bottom, var(--dark-navy) 40%, var(--light-navy) 100% );
+    color: var(--bg-offwhite);
 }
 /*--------------------------------------------------------------------------------------------------------------------------------*/
 
@@ -230,13 +230,13 @@ img {
     padding: 4rem;
     display: flex;
     flex-direction: column;
-    gap: 4rem;
+    gap: 2rem;
 }
 
 .dark-card {
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: 8rem;
 }
 
 .dark-card--reverse {
@@ -260,13 +260,13 @@ img {
 
     .dark-card__body p {
         font-weight: 200;
-        font-size: 1rem;
+        font-size: 1.1rem;
         opacity: 0.8;
     }
 
 .dark-card__media {
-    width: 480px;
-    height: 320px;
+    width: 375px;
+    height: 250px;
     border-radius: 18px;
     overflow: hidden;
     flex-shrink: 0;
@@ -329,7 +329,7 @@ img {
 
 
 .dark-second-section {
-    padding: 2rem 5.5rem;
+    padding: 2rem 7.5rem;
 }
     .dark-second-section .header {
         height: 100px;
@@ -413,7 +413,7 @@ img {
 
 
 .dark-third-section {
-    padding: 4rem 6rem;
+    padding: 4rem 7.5rem;
 }
 
 .contact-us {
