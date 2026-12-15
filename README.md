@@ -303,7 +303,7 @@ Transport: **Streamable HTTP**, URL: `https://localhost:7259/mcp`, başlık: `Au
    dotnet run
    ```
    İlk çalıştırmada roller, klinik ve Admin hesabı otomatik oluşturulur.
-5. Admin girişi: `g231210576@sakarya.edu.tr` / `sau`
+5. Admin girişi: `g231210576@sakarya.edu.tr` / `sifre`
 
 ## 11. Proje Yapısı
 
