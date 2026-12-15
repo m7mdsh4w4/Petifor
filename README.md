@@ -142,19 +142,19 @@ erDiagram
 ## 7. Ekran Görüntüleri
 
 ### Genel
-![Ekran 1 – Ana sayfa](docs/screenshots/01-ana-sayfa.png)
+![Ekran 1 – Ana sayfa](docs/screenshots/anasayfa.png)
 *Ekran 1 – Ana sayfa*
 
-![Ekran 2 – Hizmetler (herkese açık)](docs/screenshots/02-hizmetler.png)
+![Ekran 2 – Hizmetler (herkese açık)](docs/screenshots/hizmetler.png)
 *Ekran 2 – Kliniğin hizmetleri, süreleri ve ücretleri*
 
-![Ekran 3 – Kayıt ol](docs/screenshots/03-kayit-ol.png)
+![Ekran 3 – Kayıt ol](docs/screenshots/uyeol.png)
 *Ekran 3 – Üyelik (kayıt) sayfası*
 
-![Ekran 4 – Giriş](docs/screenshots/04-giris.png)
+![Ekran 4 – Giriş](docs/screenshots/girisyap.png)
 *Ekran 4 – Giriş sayfası*
 
-![Ekran 5 – İstemci tarafı doğrulama](docs/screenshots/05-istemci-dogrulama.png)
+![Ekran 5 – İstemci tarafı doğrulama](docs/screenshots/istemcitarafidogrulama.png)
 *Ekran 5 – İstemci tarafı doğrulama: boş zorunlu alan, sayfa sunucuya gitmeden uyarı verir*
 
 ### Üye (hayvan sahibi)
