@@ -225,18 +225,8 @@ GET /api/vets/available?serviceId=3&date=2026-12-21
 - Olmayan hizmet → `404 Not Found`: `{ "message": "Hizmet bulunamadı." }`
 - Olmayan veteriner id → `404 Not Found`
 
-![Ekran 18 – /api/vets](docs/screenshots/18-api-vets.png)
-*Ekran 18 – `GET /api/vets` cevabı (DTO listesi)*
-
-![Ekran 19 – /api/vets/available](docs/screenshots/19-api-available.png)
-*Ekran 19 – `GET /api/vets/available` cevabı*
-
-![Ekran 20 – 404 cevabı](docs/screenshots/20-api-404.png)
+![Ekran 20 – 404 cevabı](Petifor/docs/screenshots/erisimengeli.png)
 *Ekran 20 – Olmayan kayıt için `404 Not Found`*
-
-![Ekran 21 – Sitenin API'yi kullanması](docs/screenshots/21-api-ag-sekmesi.png)
-*Ekran 21 – Randevu sayfası, saat listesini `fetch` ile bu API'den alır (tarayıcı Ağ sekmesi, durum 200)*
-
 ## 9. MCP Sunucusu
 
 MCP sunucusu aynı uygulamanın içinde `/mcp` adresinde çalışır (Streamable HTTP). Uç nokta **yetkilendirme ile korunur**: istek `Authorization: Bearer <token>` başlığı taşımalıdır, yoksa **401** döner. Token, `POST /api/auth/token` ile alınır. Araçlar giriş yapan kullanıcının kimliğini alır ve **yalnızca o kullanıcının verisini** döndürür.
@@ -288,23 +278,14 @@ npx @modelcontextprotocol/inspector
 ```
 Transport: **Streamable HTTP**, URL: `https://localhost:7259/mcp`, başlık: `Authorization: Bearer <token>`.
 
-![Ekran 22 – MCP araç listesi](docs/screenshots/22-mcp-arac-listesi.png)
-*Ekran 22 – MCP Inspector'da sunucunun sunduğu üç araç*
-
-![Ekran 23 – uygun_saatler](docs/screenshots/23-mcp-uygun-saatler.png)
+![Ekran 23 – uygun_saatler](Petifor/docs/screenshots/3.png)
 *Ekran 23 – `uygun_saatler` çağrısı ve cevabı*
 
-![Ekran 24 – asi_takvimi](docs/screenshots/24-mcp-asi-takvimi.png)
+![Ekran 24 – asi_takvimi](Petifor/docs/screenshots/1.png)
 *Ekran 24 – `asi_takvimi` çağrısı ve cevabı*
 
-![Ekran 25 – randevu_olustur](docs/screenshots/25-mcp-randevu-olustur.png)
+![Ekran 25 – randevu_olustur](Petifor/docs/screenshots/2.png)
 *Ekran 25 – `randevu_olustur` ile Beklemede randevu oluşturma*
-
-![Ekran 26 – Çakışma açıklaması](docs/screenshots/26-mcp-cakisma.png)
-*Ekran 26 – Aynı saate tekrar randevu denendiğinde çakışma nedeninin açıklanması*
-
-![Ekran 27 – Yetki kontrolü](docs/screenshots/27-mcp-yetki.png)
-*Ekran 27 – Başka bir kullanıcının token'ı ile aynı hayvan sorulduğunda "bulunamadı" cevabı*
 
 ## 10. Kurulum
 
