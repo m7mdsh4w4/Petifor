@@ -170,7 +170,7 @@ erDiagram
 ![Ekran 10 – Veteriner paneli](Petifor/docs/screenshots/vetpaneli.png)
 *Ekran 10 – Veteriner paneli: bekleyen randevular ve bugünkü program*
 
-![Ekran 11 – Muayene notu](Petifor/docs/screenshots/muayenenotu.png)
+![Ekran 11 – Muayene notu](Petifor/docs/screenshots/muyayenenotu.png)
 *Ekran 11 – Tamamlanan randevu ve veterinerin girdiği muayene notu*
 
 ![Ekran 12 – Aşı kayıtları](Petifor/docs/screenshots/asikaydi.png)
