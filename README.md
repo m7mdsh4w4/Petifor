@@ -142,59 +142,46 @@ erDiagram
 ## 7. Ekran Görüntüleri
 
 ### Genel
-![Ekran 1 – Ana sayfa](docs/screenshots/01-ana-sayfa.png)
+![Ekran 1 – Ana sayfa](Petifor/docs/screenshots/anasayfa.png)
 *Ekran 1 – Ana sayfa*
 
-![Ekran 2 – Hizmetler (herkese açık)](docs/screenshots/02-hizmetler.png)
+![Ekran 2 – Hizmetler (herkese açık)](Petifor/docs/screenshots/hizmetler.png)
 *Ekran 2 – Kliniğin hizmetleri, süreleri ve ücretleri*
 
-![Ekran 3 – Kayıt ol](docs/screenshots/03-kayit-ol.png)
+![Ekran 3 – Kayıt ol](Petifor/docs/screenshots/uyeol.png)
 *Ekran 3 – Üyelik (kayıt) sayfası*
 
-![Ekran 4 – Giriş](docs/screenshots/04-giris.png)
+![Ekran 4 – Giriş](Petifor/docs/screenshots/girisyap.png)
 *Ekran 4 – Giriş sayfası*
 
-![Ekran 5 – İstemci tarafı doğrulama](docs/screenshots/05-istemci-dogrulama.png)
+![Ekran 5 – İstemci tarafı doğrulama](Petifor/docs/screenshots/istemcitarafidogrulama.png)
 *Ekran 5 – İstemci tarafı doğrulama: boş zorunlu alan, sayfa sunucuya gitmeden uyarı verir*
 
-### Üye (hayvan sahibi)
-![Ekran 6 – Evcil hayvanlarım](docs/screenshots/06-evcil-hayvanlarim.png)
-*Ekran 6 – Üyenin evcil hayvanları*
-
-![Ekran 7 – Randevu al](docs/screenshots/07-randevu-al.png)
+![Ekran 7 – Randevu al](Petifor/docs/screenshots/randevual.png)
 *Ekran 7 – Randevu alma: boş saatler REST API'den (`/api/vets/available`) gelir*
 
-![Ekran 8 – Randevularım](docs/screenshots/08-randevularim.png)
+![Ekran 8 – Randevularım](Petifor/docs/screenshots/randevularim.png)
 *Ekran 8 – Üyenin randevuları ve durumları*
 
-![Ekran 9 – Başka kullanıcının verisine erişim engeli](docs/screenshots/09-baska-kullanici-engeli.png)
+![Ekran 9 – Başka kullanıcının verisine erişim engeli](Petifor/docs/screenshots/erisimengeli.png)
 *Ekran 9 – Adres çubuğunda başka bir üyenin kayıt id'si denendiğinde 404 döner*
 
 ### Veteriner
-![Ekran 10 – Veteriner paneli](docs/screenshots/10-vet-paneli.png)
+![Ekran 10 – Veteriner paneli](Petifor/docs/screenshots/vetpaneli.png)
 *Ekran 10 – Veteriner paneli: bekleyen randevular ve bugünkü program*
 
-![Ekran 11 – Muayene notu](docs/screenshots/11-muayene-notu.png)
+![Ekran 11 – Muayene notu](Petifor/docs/screenshots/muayenenotu.png)
 *Ekran 11 – Tamamlanan randevu ve veterinerin girdiği muayene notu*
 
-![Ekran 12 – Aşı kayıtları](docs/screenshots/12-asi-kayitlari.png)
+![Ekran 12 – Aşı kayıtları](Petifor/docs/screenshots/asikaydi.png)
 *Ekran 12 – Evcil hayvanın aşı kayıtları (aşı adı, yapıldığı tarih, sonraki doz)*
 
 ### Admin
-![Ekran 13 – Admin paneli](docs/screenshots/13-admin-paneli.png)
+![Ekran 13 – Admin paneli](Petifor/docs/screenshots/adminpaneli.png)
 *Ekran 13 – Admin paneli: sayılar ve bugünkü randevular*
 
-![Ekran 14 – Klinik çalışma saatleri](docs/screenshots/14-admin-klinik.png)
-*Ekran 14 – Klinik çalışma saatleri*
-
-![Ekran 15 – Hizmet yönetimi](docs/screenshots/15-admin-hizmetler.png)
-*Ekran 15 – Hizmet yönetimi (CRUD)*
-
-![Ekran 16 – Veteriner yönetimi](docs/screenshots/16-admin-veterinerler.png)
-*Ekran 16 – Veteriner yönetimi (CRUD)*
-
-![Ekran 17 – Müşteri yönetimi](docs/screenshots/17-admin-musteriler.png)
-*Ekran 17 – Müşteri yönetimi*
+![Ekran 14 – Hizmet yönetimi](Petifor/docs/screenshots/hizmetcrud.png)
+*Ekran 14 – Hizmet yönetimi (CRUD)*
 
 ## 8. REST API
 
