@@ -26,6 +26,15 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 })
     .AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
 builder.Services.AddScoped<Petifor.Services.AppointmentService>();
+
+builder.Services.AddAuthentication()
+    .AddBearerToken(IdentityConstants.BearerScheme);
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .AddAuthorizationFilters()
+    .WithTools<Petifor.Mcp.PetiforTools>();
+
 var app = builder.Build();
 
 await SeedService.SeedDatabase(app.Services);
@@ -44,6 +53,11 @@ app.UseRouting();
 app.UseAuthentication();
 
 app.UseAuthorization();
+
+app.MapMcp("/mcp").RequireAuthorization(new Microsoft.AspNetCore.Authorization.AuthorizeAttribute
+{
+    AuthenticationSchemes = Microsoft.AspNetCore.Identity.IdentityConstants.BearerScheme
+});
 
 app.MapStaticAssets();
 

@@ -78,13 +78,14 @@ body {
         font-weight:600;
         font-size:1.2rem;
         padding: 1rem;
-        color: white;
+        color: white;   
         border-radius:4px;
         transition: all 0.3s ease;
     }
         .admin-aside .item:hover {
-            border-radius: 20px;
+            border-radius: 40px;
             background-color: rgba(0,0,0,0.3);
+            translate:5px;
         }
 
 .admin-color aside {
