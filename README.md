@@ -142,24 +142,20 @@ erDiagram
 ## 7. Ekran Görüntüleri
 
 ### Genel
-![Ekran 1 – Ana sayfa](docs/screenshots/anasayfa.png)
+![Ekran 1 – Ana sayfa](Petifor/docs/screenshots/anasayfa.png)
 *Ekran 1 – Ana sayfa*
 
-![Ekran 2 – Hizmetler (herkese açık)](docs/screenshots/hizmetler.png)
+![Ekran 2 – Hizmetler (herkese açık)](Petifor/docs/screenshots/hizmetler.png)
 *Ekran 2 – Kliniğin hizmetleri, süreleri ve ücretleri*
 
-![Ekran 3 – Kayıt ol](docs/screenshots/uyeol.png)
+![Ekran 3 – Kayıt ol](Petifor/docs/screenshots/uyeol.png)
 *Ekran 3 – Üyelik (kayıt) sayfası*
 
-![Ekran 4 – Giriş](docs/screenshots/girisyap.png)
+![Ekran 4 – Giriş](Petifor/docs/screenshots/girisyap.png)
 *Ekran 4 – Giriş sayfası*
 
-![Ekran 5 – İstemci tarafı doğrulama](docs/screenshots/istemcitarafidogrulama.png)
+![Ekran 5 – İstemci tarafı doğrulama](Petifor/docs/screenshots/istemcitarafidogrulama.png)
 *Ekran 5 – İstemci tarafı doğrulama: boş zorunlu alan, sayfa sunucuya gitmeden uyarı verir*
-
-### Üye (hayvan sahibi)
-![Ekran 6 – Evcil hayvanlarım](docs/screenshots/06-evcil-hayvanlarim.png)
-*Ekran 6 – Üyenin evcil hayvanları*
 
 ![Ekran 7 – Randevu al](docs/screenshots/07-randevu-al.png)
 *Ekran 7 – Randevu alma: boş saatler REST API'den (`/api/vets/available`) gelir*
